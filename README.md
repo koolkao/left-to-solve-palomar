@@ -2,7 +2,7 @@
 
 [Palomar](https://palomar-registry.org/)-ready Lean 4 projects (Lean v4.36.0, Mathlib
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, module system), one per result, by Ming-Chih Kao (GitHub
-`koolkao`, Stanford University). There are two groups.
+`koolkao`). There are two groups.
 
 - **Left to Solve proofs** (eight entries): proofs of statements of
   [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) (commit `9097e2f`) first merged on

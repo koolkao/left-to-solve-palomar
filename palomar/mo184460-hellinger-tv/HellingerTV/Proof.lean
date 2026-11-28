@@ -18,7 +18,7 @@ unchanged. -/
 /-!
 # MathOverflow 184460: Hellinger distance ≤ total variation for truncated Gaussians
 
-Ming-Chih Kao (Stanford University), 27 November 2026. Lean v4.36.0, Mathlib `fc4f59e577`.
+Ming-Chih Kao, 27 November 2026. Lean v4.36.0, Mathlib `fc4f59e577`.
 The mathematics is in `NOTE.md`; `Check.lean` restates the question independently.
 
 Main results:
