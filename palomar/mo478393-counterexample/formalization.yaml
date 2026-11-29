@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: v0.4
+project:
+  name: The absolute-value inequality of MathOverflow 478393 is false, a counterexample in the plane
+  description: >-
+    Lean 4 disproof of the inequality conjectured in MathOverflow 478393,
+    E[|X^T Y| - E[|X^T Yhat| | X]]^2 <= d E[(|X^T Yhat| - E[|X^T Yhat| | X])^2] for random vectors X, Y in R^d
+    with finite ranges and Yhat a copy of Y independent of X. Machine-checked: a counterexample with d = 2
+    (X uniform on (1,0), (1,1), (0,1), (-1,1), Y = X rotated by 90 degrees; left side 49/64, right side 11/16),
+    stated in two independent formulations: with random vectors on a finite probability space and an explicit
+    independent copy, the same law refutes both the reading as typeset (square outside the expectation) and the
+    square-inside reading; with a joint probability matrix, it refutes the reading as typeset. The source's paper results for d >= 3 (failure) and d = 1 (truth)
+    are not formalized here.
+  authors:
+  - Ming-Chih Kao
+  license: Apache-2.0
+  responsible_maintainers:
+  - Ming-Chih Kao
+classification:
+  arxiv:
+  - "math.PR"
+  msc2020:
+  - "60E15"
+sources:
+- title: The absolute-value inequality of MathOverflow 478393 is false for every d >= 2 (answer to MathOverflow
+    478393), first presented with this formalization
+  authors:
+  - Ming-Chih Kao
+  type: original-proof
+  id: https://github.com/koolkao/mo478393-counterexample/tree/496015c198de75cc5c4edc75723b6469d0ad43d1
+  location: https://github.com/koolkao/mo478393-counterexample (NOTE.md, MO478393.lean, Check.lean), v1.0.0,
+    28 Nov 2026; Zenodo doi:10.5281/zenodo.24614185, concept doi:10.5281/zenodo.24614184
+  relationship: other
+  note: >-
+    The counterexamples, their paper proofs (NOTE.md) and the Lean disproof for d = 2 were first published
+    together in this public repository. The construction is elementary and may appear elsewhere in other
+    contexts; a quick search (MathOverflow, Zenodo, GitHub, arXiv, 28 Nov 2026) found no earlier answer.
+  license: Apache-2.0
+  author_endorsement: n/a
+- title: Inequality involving random vectors and absolute values (MathOverflow 478393)
+  authors:
+  - Alireza Bakhtiari
+  type: web discussion
+  location: https://mathoverflow.net/questions/478393 (7 Sep 2024)
+  relationship: background
+  note: The question (CC BY-SA 4.0), with no answers when checked on 28 Nov 2026.
+  author_endorsement: n/a
+related_formalizations:
+- id: https://github.com/koolkao/mo478393-counterexample/tree/496015c198de75cc5c4edc75723b6469d0ad43d1
+  relationship: adapts
+  note: >-
+    The original public Lean development (same author, Lean v4.33.1, Mathlib 0df444a, not in the module system).
+    MO478393/Proof.lean and MO478393/Check.lean are its MO478393.lean and Check.lean with a module header and a
+    public section (the #print axioms lines dropped); this port adds the theorem exists_counterexample_two, a
+    one-line consequence of the source's lhs_ex, rhs_ex and lhsInside_ex. Challenge.lean restates the
+    definitions of both files.
+status:
+  scope: >-
+    Only the d = 2 counterexample is machine-checked: the universally quantified inequality is false in both
+    readings, with an explicit law in R^2 (exists_counterexample_two). Not formalized: the source's
+    counterexamples for d >= 3, its proof that the inequality holds for d = 1, and its remarks. No axioms beyond
+    propext, Classical.choice and Quot.sound (axioms: [] lists no further axioms); sorry_count refers to the
+    solution, and the only sorries are the deliberate ones in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    framework: Claude Code
+    tool_setup: >-
+      Claude Code agents, directed by the owner, found the counterexamples, wrote the paper proofs, the Lean
+      disproof, this Palomar port and this metadata; Claude Fable refereed the mathematics and MO478393.lean of
+      the source repository. The source was built with lake build on Lean v4.33.1; this entry was built with
+      lake build and checked with lake comparator (Lean kernel, NanoDa, con-ron) on Lean v4.36.0 on macOS with
+      its bwrap sandbox disabled.
+    cost:
+      wall_time: 'a few hours of agent time (28 Nov 2026), plus under 1 h for this Palomar entry'
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: >-
+      Goal-level instructions only: the owner chose the problem source (unanswered MathOverflow questions), set the
+      working rules (original proofs, credit known ingredients, machine-checked proofs with the standard axioms
+      only, independent AI reviews before release) and gave no mathematical hints.
+  spend_usd: subscription-based
+  notes: >-
+    The owner directed the work at the level of goals and policy and did not write Lean or mathematics.
+    Correctness rests on machine checking: Comparator accepted Solution against Challenge with three kernels and
+    only the standard axioms. Statement faithfulness rests on the Challenge's model of the question.
+fidelity:
+  divergences: >-
+    Finite ranges are modelled by random vectors on Omega = Fin n with weights w (every finite joint law arises
+    this way); the independent copy is Yhat(omega, omega') = Y omega' on Omega x Omega with product weights;
+    E[|X^T Yhat| | X] is the elementary conditional expectation, the average over the event {X = X omega} (its
+    denominator P(X = X omega) is positive whenever w omega > 0; atoms with w omega = 0 contribute nothing, so
+    Lean's x / 0 = 0 plays no role); X^T Y is dotProduct. The question typesets the square outside the outer
+    expectation (lhs); the square-inside reading (lhsInside) is refuted as well. The MO478393 namespace states
+    the inequality as typeset (square outside) with a joint probability matrix P on points x_i, y_j, with the
+    independence of Yhat already substituted (c i = sum_j py j * g i j, and the right side uses the product of
+    the marginals). Degenerate cases cannot give a spurious disproof: d = 0 gives 0 <= 0, an empty space has
+    no probability weights summing to 1, and repeated points only aggregate weights. A disproof needs one instance, so
+    the statements are negations of the universally quantified inequality, plus the explicit d = 2 existence
+    statement.
+review:
+  status: self-assessed
+  reviewers:
+  - Astra 6.2 (OpenAI model, read-only review of this Challenge and metadata)
+  - Gemini 4 Neon (Google model, read-only review of this Challenge and metadata)
+  notes: >-
+    lake comparator accepted Solution against Challenge locally (Lean kernel, NanoDa and con-ron, without the
+    bwrap sandbox). Claude Fable refereed the source's mathematics and MO478393.lean (reports v1 FIXABLE, fixed;
+    v2 and v3 CORRECT); the source's Check.lean was not refereed. No independent human mathematical review.
+    Astra 6.2 and Gemini 4 Neon (29 Nov 2026, UTC) found both models faithful (product space, conditional
+    expectation, zero-weight atoms, degenerate cases), rechecked 49/64, 25/32 and 11/16 by hand, and asked for
+    metadata wording fixes, applied. The owner approved submitting this entry (29 Nov 2026, UTC) but did not separately review
+    this metadata.
+alignment:
+  namespace: MO478393Check
+  statements:
+  - source: MathOverflow 478393, the inequality as typeset (answered no)
+    lean: MO478393Check.not_conjecture
+    module: Challenge
+    status: disproved
+    note: The source repository's Check.lean statement.
+  - source: MathOverflow 478393, square-inside reading (answered no)
+    lean: MO478393Check.not_conjecture_inside
+    module: Challenge
+    status: disproved
+    note: The source repository's Check.lean statement.
+  - source: NOTE.md, the d = 2 counterexample
+    lean: MO478393Check.exists_counterexample_two
+    module: Challenge
+    status: proved
+    note: Added in this port from the source's exact values lhs_ex, rhs_ex, lhsInside_ex.
+  - source: MathOverflow 478393, joint-matrix formulation (answered no)
+    lean: MO478393.disproof
+    module: Challenge
+    status: disproved
+    note: The source repository's MO478393.lean statement.
+acknowledgements: >-
+  Mathlib (finite sums, dot products); Alireza Bakhtiari for the question.
