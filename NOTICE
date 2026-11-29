@@ -10,7 +10,8 @@ published in his own public repositories (github.com/koolkao/mo505921-tanh-domin
 friedan-entropy-inequality, feige-lean, gillibert-equal-halves-counterexample,
 kimberling-copula-inequality, mo451543-jensen-slack, mo478827-binomial-monotone,
 mo184460-hellinger-tv, mo503314-two-primes, gillibert-fair-traversal-abelian,
-tao-circular-arc-lean, mo479805-binomial-cdf-ratio). The merged Left to Solve files themselves are archived in the companion
+tao-circular-arc-lean, mo479805-binomial-cdf-ratio, mo476278-concave-cv, mo478393-counterexample,
+mo381998-hadwiger-saturation, mo293913-coincidence-entropy). The merged Left to Solve files themselves are archived in the companion
 repository left-to-solve-proofs. Ming-Chih Kao licenses his contributions under the Apache License,
 Version 2.0.
 
@@ -47,7 +48,10 @@ palomar/kimberling-copula (question 195959 by Clark Kimberling, CC BY-SA 3.0),
 palomar/mo451543-jensen-slack (question 451543 by Guy Blanc, CC BY-SA 4.0), palomar/mo478827-binomial-monotone
 (question 478827 by EGT, CC BY-SA 4.0), palomar/mo184460-hellinger-tv (question 184460 by Alexander, CC BY-SA 3.0), palomar/mo503314-two-primes
 (question 503314 by emiliocba, CC BY-SA 4.0), palomar/mo479805-binomial-cdf-ratio (question 479805 by Marcos
-Kiwi, CC BY-SA 4.0). The quotations remain under
+Kiwi, CC BY-SA 4.0), palomar/mo476278-concave-cv (question 476278 by Alireza Bakhtiari, CC BY-SA 4.0),
+palomar/mo478393-counterexample (question 478393 by Alireza Bakhtiari, CC BY-SA 4.0),
+palomar/mo381998-hadwiger-saturation (question 381998 by Dominic van der Zypen, CC BY-SA 4.0),
+palomar/mo293913-coincidence-entropy (question 293913 by Nikita, CC BY-SA 3.0). The quotations remain under
 those licences.
 
 LeanPool (palomar/feige-general-delta)

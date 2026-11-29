@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: v0.4
+project:
+  name: Maximal joint entropy of independent X, Y with P(X = Y) = ε < 1/q, for even q (MathOverflow 293913)
+  description: >-
+    Lean 4 proof of one case of MathOverflow 293913 (Theorem 2 of the source): for independent X, Y with values
+    in {0, ..., q-1}, q even, and P(X = Y) = ε with 0 <= ε < 1/q, the maximal joint entropy H(X, Y) is
+    q (η(h) + η(ℓ)), η(t) = -t log t (natural logarithm), h, ℓ = (1 ± sqrt(1 - qε))/q, and it is attained (X
+    takes q/2 values with probability h and the others with probability ℓ, Y the other way round; this witness
+    is in the proof, the statements assert existence of a maximising pair). The upper
+    bound is a Lagrangian certificate (Fenchel inequality, a one-variable lemma by the mean value theorem), with
+    the case ε = 0 by a tangent line. Only this case is machine-checked.
+  authors:
+  - Ming-Chih Kao
+  license: Apache-2.0
+  responsible_maintainers:
+  - Ming-Chih Kao
+classification:
+  arxiv:
+  - "cs.IT"
+  - "math.PR"
+  msc2020:
+  - "94A17"
+  - "60E15"
+sources:
+- title: Maximal joint entropy of independent X, Y with given P(X = Y) (answer to MathOverflow 293913, Theorem 2),
+    first presented with this formalization
+  authors:
+  - Ming-Chih Kao
+  type: original-proof
+  id: https://github.com/koolkao/mo293913-coincidence-entropy/tree/263b08f27e996583918259bd597a30783b4e1662
+  location: https://github.com/koolkao/mo293913-coincidence-entropy (NOTE.md, MO293913Statement.lean,
+    MO293913.lean, Check.lean), v0.8.1, 28 Nov 2026 (the Lean files are unchanged since v0.2.0, commit a7a4608,
+    Zenodo doi:10.5281/zenodo.24622582); concept doi:10.5281/zenodo.24622349
+  relationship: other
+  note: >-
+    Theorem 2, its paper proof (NOTE.md) and the Lean proof were first published together in this public
+    repository (preliminary releases). A search of MathOverflow, Zenodo and GitHub (28 Nov 2026) found no answer
+    to the question and no statement of Theorem 2; a full literature search has not been done.
+  license: Apache-2.0
+  author_endorsement: n/a
+- title: Inequalities between entropy and index of coincidence derived from information diagrams
+  authors:
+  - P. Harremoës
+  - F. Topsøe
+  type: paper
+  id: doi:10.1109/18.959272
+  location: IEEE Trans. Inform. Theory 47(7) (2001), 2944–2960
+  relationship: background
+  note: >-
+    Theorem II.1 (maximum entropy at fixed index of coincidence) is used on paper for the source's Theorem 1
+    (ε >= 1/q), which is not formalized here. It does not treat independent pairs with a constraint on
+    P(X = Y), and the Lean proof of Theorem 2 does not use it.
+  author_endorsement: n/a
+- title: Maximizing the joint entropy given the probability of equality (MathOverflow 293913)
+  authors:
+  - Nikita
+  type: web discussion
+  id: https://mathoverflow.net/questions/293913
+  location: https://mathoverflow.net/questions/293913 (2018)
+  relationship: background
+  note: >-
+    The question (CC BY-SA 3.0), with no answers when checked on 28 Nov 2026. A comment notes that the asker's
+    conjectured optimum cannot apply when ε < 1/q; the case stated here is in that regime.
+  author_endorsement: n/a
+related_formalizations:
+- id: https://github.com/koolkao/mo293913-coincidence-entropy/tree/263b08f27e996583918259bd597a30783b4e1662
+  relationship: adapts
+  note: >-
+    The original public Lean development (same author, Lean v4.33.1, Mathlib 0df444a, not in the module system).
+    MO293913/Statement.lean, MO293913/Proof.lean and MO293913/Check.lean are its MO293913Statement.lean,
+    MO293913.lean and Check.lean with a module header and a public section (the #print axioms lines dropped).
+    Challenge.lean restates the definitions and statements of Check.lean and MO293913Statement.lean.
+status:
+  scope: >-
+    Only even q with 0 <= ε < 1/q (the source's Theorem 2): the upper bound for every pair of laws and its
+    attainment by some pair (the explicit maximiser is the proof's witness, not part of the statements). Not
+    formalized: ε >= 1/q (the asker's conjecture, the source's Theorem 1, paper proof), odd q
+    (the source's conditional Theorem 3 and computer-assisted results for some q, with other odd q still open),
+    and the uniqueness of the maximisers. No axioms beyond propext, Classical.choice and Quot.sound (axioms: []
+    lists no further axioms); sorry_count refers to the solution, and the only sorries are the deliberate ones in
+    Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    framework: Claude Code
+    tool_setup: >-
+      Claude Code agents, directed by the owner, found the proof, wrote the paper proof, the Lean proof, this
+      Palomar port and this metadata; Claude Fable refereed the mathematics of the source repository, and Astra
+      6.2 and Gemini 4 Neon reviewed it before publication. The source was built with lake build on Lean
+      v4.33.1; this entry was built with lake build and checked with lake comparator (Lean kernel, NanoDa,
+      con-ron) on Lean v4.36.0 on macOS with its bwrap sandbox disabled.
+    cost:
+      wall_time: 'several hours of agent time for Theorem 2 and its Lean proof (28 Nov 2026), plus under 1 h for
+        this Palomar entry'
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: >-
+      Goal-level instructions only: the owner chose the problem source (unanswered MathOverflow questions), set the
+      working rules (original proofs, credit known ingredients, machine-checked proofs with the standard axioms
+      only, independent AI reviews before release) and gave no mathematical hints.
+  spend_usd: subscription-based
+  notes: >-
+    The owner directed the work at the level of goals and policy and did not write Lean or mathematics.
+    Correctness rests on machine checking: Comparator accepted Solution against Challenge with three kernels and
+    only the standard axioms. Statement faithfulness rests on the Challenge, which writes the laws, the
+    coincidence probability and the joint entropy out as finite sums.
+fidelity:
+  divergences: >-
+    X and Y are given by their laws p, r on Fin q (non-negative, summing to 1); independence is built in:
+    P(X = i, Y = j) = p i * r j, P(X = Y) = sum_i p i * r i, and H(X, Y) = sum_{i,j} η(p i * r j) with
+    η = Real.negMulLog (natural logarithm, η(0) = 0). "The maximal entropy" is the greatest element (IsGreatest)
+    of the set of joint entropies with P(X = Y) = ε (OMA.solution), or equivalently the bound plus a pair
+    attaining it (MO293913Check.theorem2); the question's "at which distribution" is answered by the proof's
+    witness, but the full list of maximisers is not stated. Only even q, 0 <= ε < 1/q is stated (Even q and
+    0 < q give q >= 2; 0 <= ε holds for every realizable ε = P(X = Y) but is a needed hypothesis, since for
+    ε < 0 no pair exists and attainment would fail).
+review:
+  status: self-assessed
+  reviewers:
+  - Astra 6.2 (OpenAI model, read-only review of this Challenge and metadata)
+  - Gemini 4 Neon (Google model, read-only review of this Challenge and metadata)
+  notes: >-
+    lake comparator accepted Solution against Challenge locally (Lean kernel, NanoDa and con-ron, without the
+    bwrap sandbox). Claude Fable refereed the source's Theorems 1 and 2 (both CORRECT); Astra 6.2 and Gemini 4
+    Neon pre-publication reviews of the source found Theorems 1 and 2 correct, with presentation fixes applied.
+    No independent human mathematical review. Astra 6.2 (OK) and Gemini 4 Neon (29 Nov 2026, UTC) found the
+    Challenge faithful (independence, entropy, IsGreatest, casts, nothing vacuous); Gemini asked for wording
+    fixes (the role of 0 <= ε, the maximiser as a proof witness), applied. The owner approved submitting this entry
+    (29 Nov 2026, UTC) but did not separately review this metadata.
+alignment:
+  namespace: MO293913Check
+  statements:
+  - source: NOTE.md, Theorem 2 (bound and attainment)
+    lean: MO293913Check.theorem2
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement.
+  - source: MathOverflow 293913, even q and 0 <= ε < 1/q, as a maximum
+    lean: OMA.solution
+    module: Challenge
+    status: proved
+    note: The source repository's MO293913Statement.lean (Main) and MO293913.lean (OMA.solution).
+acknowledgements: >-
+  Mathlib (negMulLog, mean value theorem, finite sums); Nikita for the question; Harremoës and Topsøe for the
+  index-of-coincidence bound used on paper for the case not stated here.
