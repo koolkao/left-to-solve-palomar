@@ -54,6 +54,7 @@ relicensed here. PR #1352 credited that reuse.
 | `mo503314-two-primes` | The odd-d conjecture of MathOverflow 503314: the product identity forces ⟨r₁⟩ = ⟨r₂⟩ in (ℤ/m)^× | `MO503314.mo503314` | `mo503314-two-primes` (`566defa`, ported from Lean v4.33.1) | original |
 | `gillibert-fair-traversal` | Partial results on Gillibert's Fair Traversal and Geodesic Deletion conjectures: abelian, dihedral, dicyclic and power-map Cayley graphs, products, generalized Petersen graphs GP(m, k) (k² ≡ 1; k² ≡ −1, m even; GP(10, 2)); version 2 adds families in the open case k² ≡ −1, m odd (Propositions 9.4, 9.6; Theorems 9.9, 9.11–9.14) | `FairTraversal.fair_traversal_*` (8), `.fair_traversal_gp_*` (17, version 2), `.geodesicDeletion_*` (4) | `gillibert-fair-traversal-abelian` (`83cd7f0`, v1.18.0; version 1: `06c3a87`, v1.7.0; ported from Lean v4.33.1) | original (Theorem 5: concurrent with the earlier public PR #14143, credited) |
 | `tao-circular-arc` | Circular-arc graphs are chromatic-choosable, χ = χ_L (Rongchuan Tao, arXiv:2611.20947, Theorem 1.1; the mathematics is Tao's, this entry formalizes his proof) | `CircularArcChoosability.isKChoosable_of_colorable`, `.tao_theorem_1_1` | `tao-circular-arc-lean` (`9caa3a4`, v1.0.2, ported from Lean v4.33.1; the same port is LeanPool's `CircularArcChoosability`) | source-based (`formalizes` Tao) |
+| `mo479805-binomial-cdf-ratio` | The binomial c.d.f. ratio inequality of MathOverflow 479805 holds for every 0 < p < 1 | `MO479805Check.as_asked` | `mo479805-binomial-cdf-ratio` (`b0d2f87`, v0.1.0, ported from Lean v4.33.1) | original |
 
 In these entries `Challenge.lean` states the result itself (importing only Mathlib, with any definitions it
 needs written out and documented), not a formal-conjectures statement.
@@ -89,6 +90,7 @@ development in a library folder, `comparator.json`, `formalization.yaml` (v0.4),
 - `gillibert-fair-traversal` version 2 (29 Nov 2026; 101 proof modules): `lake build`, one heavy module at a time,
   peaks 3–6.2 GB per module (about 1 h 30 min in all); `lake comparator` accepted it with the three kernels in about
   15 min at 8.5 GB peak memory.
+- `mo479805-binomial-cdf-ratio` (29 Nov 2026): `lake comparator` accepted it in about 1.5 min at 6.0 GB.
 
 To check an entry: `scripts/verify-entry.sh <entry>` (Linux with `bwrap`), or with `--no-sandbox`.
 
@@ -109,7 +111,7 @@ read-only reviews of the licensing text and of Challenge files (OpenAI Astra 6.2
 the six entries added on 27 Nov 2026 the owner gave goal-level direction only and no mathematical hints, and
 there has been no independent human mathematical review. The owner reviewed and approved the metadata of every
 entry (the account of authorship, AI use and review status) on 27 Nov 2026; that was not a mathematical review.
-For the entry added on 29 Nov 2026 (`tao-circular-arc`) and version 2 of `gillibert-fair-traversal` (29 Nov 2026), the
+For the entries added on 29 Nov 2026 (`tao-circular-arc`, `mo479805-binomial-cdf-ratio`) and version 2 of `gillibert-fair-traversal` (29 Nov 2026), the
 owner approved their submission but did not separately review their metadata; each `formalization.yaml` says so.
 
 ## Licence

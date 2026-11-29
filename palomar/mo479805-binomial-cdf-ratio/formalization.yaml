@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: v0.4
+project:
+  name: A ratio inequality for binomial distribution functions (MathOverflow 479805, answered yes)
+  description: >-
+    Lean 4 proof of the inequality asked in MathOverflow 479805: for X ~ Bin(n, p), Y ~ Bin(m, p), n > m,
+    0 < p < 1 and every k in {1, ..., m - 1},
+    (1/(m-k)) (F_Y(k) + F_Y(k+1)) / (F_Y(k-1) + F_Y(k)) >= (1/(n-k)) (F_X(k) + F_X(k+1)) / (F_X(k-1) + F_X(k)).
+    The proof shows that h(n) = (F_n(k) + F_n(k+1)) / ((n-k)(F_n(k-1) + F_n(k))) is non-increasing in n >= k+1:
+    beta-integral representation of the binomial distribution function, one integration by parts, and
+    positivity facts (Cauchy–Schwarz and monotonicity) for the moments of a positive measure on [0, 1].
+  authors:
+  - Ming-Chih Kao
+  license: Apache-2.0
+  responsible_maintainers:
+  - Ming-Chih Kao
+classification:
+  arxiv:
+  - "math.PR"
+  msc2020:
+  - "60E15"
+  - "62E15"
+sources:
+- title: A ratio inequality for binomial distribution functions (answer to MathOverflow 479805), first presented with
+    this formalization
+  authors:
+  - Ming-Chih Kao
+  type: original-proof
+  id: https://github.com/koolkao/mo479805-binomial-cdf-ratio/tree/b0d2f870d019e9a48928a980107b26dce90d17aa
+  location: https://github.com/koolkao/mo479805-binomial-cdf-ratio (NOTE.md, MO479805.lean, Check.lean), v0.1.0,
+    28 Nov 2026; Zenodo doi:10.5281/zenodo.24622346 (archive release v0.1.1), concept doi:10.5281/zenodo.24622345
+  relationship: other
+  note: >-
+    The answer, its paper proof (NOTE.md) and the Lean proof were first published together in this public
+    repository. The ingredients are standard (incomplete beta representation, integration by parts, Cauchy–Schwarz
+    for moments); no earlier proof of the inequality was found (MathOverflow, arXiv, Zenodo, GitHub, 28 Nov 2026;
+    not exhaustive).
+  license: Apache-2.0
+  author_endorsement: n/a
+- title: Inequalities concerning cumulative distributions of binomials (MathOverflow 479805)
+  authors:
+  - Marcos Kiwi
+  type: web discussion
+  location: https://mathoverflow.net/questions/479805 (30 Sep 2024)
+  relationship: background
+  note: The question (CC BY-SA 4.0), unanswered when checked on 28 Nov 2026.
+  author_endorsement: n/a
+related_formalizations:
+- id: https://github.com/koolkao/mo479805-binomial-cdf-ratio/tree/b0d2f870d019e9a48928a980107b26dce90d17aa
+  relationship: adapts
+  note: >-
+    The original public Lean development (same author, Lean v4.33.1, Mathlib 0df444a, not in the module system).
+    MO479805/Proof.lean is its MO479805.lean with a module header and a public section; Challenge.lean and
+    Solution.lean follow its Check.lean.
+status:
+  scope: >-
+    The inequality as asked, non-strict, for every 0 < p < 1, n > m and 1 <= k <= m - 1. Not formalized: the
+    strict inequality and the remarks of NOTE.md (e.g. tightness as p -> 1). No axioms beyond propext,
+    Classical.choice and Quot.sound (axioms: [] lists no further axioms); sorry_count refers to the solution, and
+    the only sorry is the deliberate one in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    framework: Claude Code
+    tool_setup: >-
+      Claude Code agents, directed by the owner, found the proof, wrote the paper proof, the Lean proof, this
+      Palomar port and this metadata; Claude Fable refereed the mathematics of the source repository. The source
+      was built with lake build on Lean v4.33.1; this entry was built with lake build and checked with lake
+      comparator (Lean kernel, NanoDa, con-ron) on Lean v4.36.0 on macOS with its bwrap sandbox disabled.
+    cost:
+      wall_time: 'a few hours of agent time (28 Nov 2026), plus under 1 h for this Palomar entry'
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: >-
+      Goal-level instructions only: the owner chose the problem source (unanswered MathOverflow questions), set the
+      working rules (original proofs, credit known ingredients, machine-checked proofs with the standard axioms
+      only, independent AI reviews before release) and gave no mathematical hints.
+  spend_usd: subscription-based
+  notes: >-
+    The owner directed the work at the level of goals and policy and did not write Lean or mathematics.
+    Correctness rests on machine checking: Comparator accepted Solution against Challenge with three kernels and
+    only the standard axioms. Statement faithfulness rests on the Challenge, which writes the binomial
+    distribution function out from its definition.
+fidelity:
+  divergences: >-
+    F n p t is written out as sum over i <= t of C(n, i) p^i (1 - p)^(n - i), the distribution function of
+    Bin(n, p) at the integer t. 0 < p < 1 is assumed (the question does not state a range for p): at p = 1 the denominators F(k-1) + F(k)
+    vanish, and at p = 0 every F value is 1 and the inequality reduces to 1/(m-k) >= 1/(n-k).
+    Lean's real division (x / 0 = 0) is harmless: under the hypotheses every denominator is positive. Only the
+    non-strict inequality, as asked, is stated.
+review:
+  status: self-assessed
+  reviewers:
+  - Astra 6.2 (OpenAI model, read-only review of this Challenge and metadata)
+  - Gemini 4 Neon (Google model, read-only review of this Challenge and metadata)
+  notes: >-
+    lake comparator accepted Solution against Challenge locally (Lean kernel, NanoDa and con-ron, without the
+    bwrap sandbox). Claude Fable refereed the paper proof (verdict CORRECT, one side remark fixed). No independent
+    human mathematical review. Astra 6.2 and Gemini 4 Neon (29 Nov 2026, UTC) found the Challenge faithful (cdf,
+    natural-number subtraction, positive denominators) and asked for metadata wording fixes, applied. The owner approved submitting this entry (29 Nov 2026, UTC) but did not separately
+    review this metadata.
+alignment:
+  namespace: MO479805Check
+  statements:
+  - source: MathOverflow 479805, the inequality asked
+    lean: MO479805Check.as_asked
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement, proved from MO479805.main.
+acknowledgements: >-
+  Mathlib (interval integrals, binomial coefficients); Marcos Kiwi for the question.
