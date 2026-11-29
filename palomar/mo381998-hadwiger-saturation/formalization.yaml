@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: v0.4
+project:
+  name: The complement of the 9-cycle is vertex-critical and every added edge raises its Hadwiger number (MathOverflow 381998)
+  description: >-
+    Lean 4 proof that the complement of the 9-cycle answers MathOverflow 381998: it is connected, not complete,
+    vertex-critical (chromatic number 5, every vertex-deleted subgraph has smaller chromatic number), its
+    Hadwiger number is 6, and adding any missing edge raises the Hadwiger number to 7. Stated with clique minors
+    written out from the question text and the Hadwiger number as a greatest element, and also with the Left to
+    Solve statement's definitions (sSup). Only this 9-vertex example is machine-checked; the source's infinite
+    family (complements of C_{4k+1}, k >= 2) and its census of small graphs are not.
+  authors:
+  - Ming-Chih Kao
+  license: Apache-2.0
+  responsible_maintainers:
+  - Ming-Chih Kao
+classification:
+  arxiv:
+  - "math.CO"
+  msc2020:
+  - "05C83"
+  - "05C15"
+sources:
+- title: A vertex-critical graph in which every added edge raises the Hadwiger number (answer to MathOverflow
+    381998), first presented with this formalization
+  authors:
+  - Ming-Chih Kao
+  type: original-proof
+  id: https://github.com/koolkao/mo381998-hadwiger-saturation/tree/fd62668b84c97142d61cebc05ded4e7c9af4d1ce
+  location: https://github.com/koolkao/mo381998-hadwiger-saturation (NOTE.md, MO381998.lean, Check.lean), v1.0.0,
+    27 Nov 2026; Zenodo doi:10.5281/zenodo.24622340 (archive release v1.0.1), concept doi:10.5281/zenodo.24622339
+  relationship: other
+  note: >-
+    The answer, its paper proof (NOTE.md), the census and the Lean proof for the 9-vertex example were first
+    published together in this public repository. The Hadwiger numbers used by the paper proof of the infinite
+    family are known (Ivančo 1997; Fowler, Li and Pavelescu 2023), and vertex-criticality of complements of odd
+    cycles of length at least 5 is a case of Pedersen, Plummer and Toft (2016); the Lean proof is self-contained (finite checks by
+    the kernel's decide and explicit clique-minor models) and does not use these papers.
+  license: Apache-2.0
+  author_endorsement: n/a
+- title: The Hadwiger number of complements of some graphs
+  authors:
+  - J. Ivančo
+  type: paper
+  location: Math. Slovaca 47 (1997), no. 4, 393–403, http://dml.cz/dmlcz/133144
+  relationship: background
+  note: >-
+    Theorems 4–5 imply the Hadwiger numbers of complements of cycles and paths (proved there for broader
+    classes, not stated for C_n and P_n; the source's NOTE.md §7 carries out the specialization); used by the paper proof of the infinite family, not by the Lean
+    proof.
+  author_endorsement: n/a
+- title: Complete minors in complements of nonseparating planar graphs
+  authors:
+  - Leonard Fowler
+  - Gregory Li
+  - Andrei Pavelescu
+  type: paper
+  id: doi:10.2140/involve.2023.16.505
+  location: Involve 16 (2023), 505–518; arXiv:2204.10134
+  relationship: background
+  note: >-
+    Corollary 6 states the Hadwiger number of complements of wheels, which are complements of cycles plus an
+    isolated vertex and so have the same Hadwiger number.
+  author_endorsement: n/a
+- title: Inflations of anti-cycles and Hadwiger's Conjecture
+  authors:
+  - Anders Sune Pedersen
+  - Michael D. Plummer
+  - Bjarne Toft
+  type: paper
+  id: doi:10.4310/joc.2016.v7.n2.a10
+  location: J. Combin. 7 (2016), 413–421
+  relationship: background
+  note: Theorem 2.6 contains vertex-criticality of complements of odd cycles of length at least 5.
+  author_endorsement: n/a
+- title: Increasing the Hadwiger number by making any pair of non-adjacent points adjacent (MathOverflow 381998)
+  authors:
+  - Dominic van der Zypen
+  type: web discussion
+  location: https://mathoverflow.net/questions/381998 (23 Jan 2021)
+  relationship: background
+  note: The question (CC BY-SA 4.0), with no answers when checked on 27 Nov 2026.
+  author_endorsement: n/a
+related_formalizations:
+- id: https://github.com/koolkao/mo381998-hadwiger-saturation/tree/fd62668b84c97142d61cebc05ded4e7c9af4d1ce
+  relationship: adapts
+  note: >-
+    The original public Lean development (same author, Lean v4.36.0, Mathlib fc4f59e, not in the module system).
+    MO381998/Proof.lean and MO381998/Check.lean are its MO381998.lean and Check.lean with a module header and a
+    public section (the #print axioms lines dropped). Challenge.lean restates the definitions and statements of
+    both files.
+status:
+  scope: >-
+    Only the 9-vertex example (the complement of C_9) is machine-checked: connected, not complete, chromatic
+    number 5, vertex-critical, Hadwiger number 6, and 7 after adding any one missing edge; and the existential
+    answer to the question in two formulations. Not formalized: the infinite family (complements of C_{4k+1},
+    k >= 2), the census of all graphs on at most 10 vertices, and the remarks of NOTE.md. No axioms beyond
+    propext, Classical.choice and Quot.sound (axioms: [] lists no further axioms); sorry_count refers to the
+    solution, and the only sorries are the deliberate ones in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    framework: Claude Code
+    tool_setup: >-
+      Claude Code agents, directed by the owner, found the answer, wrote the paper proof, the census programs,
+      the Lean proof, this Palomar port and this metadata; Claude Fable, Astra 6.2 and Gemini 4 Neon reviewed the
+      mathematics of the source repository. The source was built with lake build on Lean v4.36.0; this entry was
+      built with lake build and checked with lake comparator (Lean kernel, NanoDa, con-ron) on Lean v4.36.0 on
+      macOS with its bwrap sandbox disabled.
+    cost:
+      wall_time: 'about a day of agent time (26–27 Nov 2026), plus under 1 h for this Palomar entry'
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: >-
+      Goal-level instructions only: the owner chose the problem source (unanswered MathOverflow questions), set the
+      working rules (original proofs, credit known ingredients, machine-checked proofs with the standard axioms
+      only, independent AI reviews before release) and gave no mathematical hints.
+  spend_usd: subscription-based
+  notes: >-
+    The owner directed the work at the level of goals and policy and did not write Lean or mathematics.
+    Correctness rests on machine checking: Comparator accepted Solution against Challenge with three kernels and
+    only the standard axioms. Statement faithfulness rests on the Challenge, which writes the graph, clique
+    minors and edge addition out from the question text.
+fidelity:
+  divergences: >-
+    The vertex set is Fin 9 and the graph is written as fromRel of non-adjacency on the 9-cycle (explicit
+    arithmetic mod 9). MO381998.answer quantifies over n and G; the source proof supplies (cycleGraph 9)ᶜ as
+    its witness (the source's Check.lean proves it equal to C9bar), and the concrete graph and exact values are
+    visible in the Challenge through MO381998Check.C9bar, check_eta and check_eta_add_edge. A K_t
+    minor is t nonempty pairwise disjoint vertex sets, each inducing a connected subgraph, with an edge between
+    any two (MO381998.HasCompleteMinor omits the nonemptiness, implied by connectedness). The question's
+    Hadwiger number is "the largest positive integer n" with a K_n minor; MO381998Check states it as IsGreatest
+    over all t (including 0; harmless, since the concrete values are 6 and 7, and in the existential statements
+    connectedness makes K_1 a minor), MO381998.hadwigerNumber as sSup over
+    ℕ. Vertex-critical: the induced subgraph on V minus v has smaller chromatic number (Mathlib's
+    chromaticNumber, in ℕ∞). Adding an edge is fromEdgeSet (E ∪ {s(v, w)}) in MO381998Check and G ⊔ edge v w
+    in MO381998.
+review:
+  status: self-assessed
+  reviewers:
+  - Astra 6.2 (OpenAI model, read-only review of this Challenge and metadata)
+  - Gemini 4 Neon (Google model, read-only review of this Challenge and metadata)
+  notes: >-
+    lake comparator accepted Solution against Challenge locally (Lean kernel, NanoDa and con-ron, without the
+    bwrap sandbox). Claude Fable, Astra 6.2 and Gemini 4 Neon reviewed the source's mathematics and
+    pre-publication package (responses in its REVIEW-RESPONSES.md). No independent human mathematical review.
+    Astra 6.2 and Gemini 4 Neon (29 Nov 2026, UTC) found the Challenge faithful (graph, clique minors,
+    IsGreatest, vertex deletion, edge addition; nothing vacuous), rechecked the values by hand, and asked for
+    metadata wording fixes, applied. The owner approved submitting this entry (29 Nov 2026, UTC) but did not separately review
+    this metadata.
+alignment:
+  namespace: MO381998Check
+  statements:
+  - source: MathOverflow 381998, the example asked for
+    lean: MO381998Check.check_answer
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement.
+  - source: NOTE.md, the complement of C_9 is connected
+    lean: MO381998Check.check_connected
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement.
+  - source: NOTE.md, the complement of C_9 is not complete
+    lean: MO381998Check.check_not_complete
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement.
+  - source: NOTE.md, the complement of C_9 has chromatic number 5
+    lean: MO381998Check.check_chromatic
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement.
+  - source: NOTE.md, the complement of C_9 is vertex-critical
+    lean: MO381998Check.check_vertex_critical
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement.
+  - source: NOTE.md, the complement of C_9 has Hadwiger number 6
+    lean: MO381998Check.check_eta
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement.
+  - source: NOTE.md, the complement of C_9 has Hadwiger number 7 after adding any missing edge
+    lean: MO381998Check.check_eta_add_edge
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement.
+  - source: MathOverflow 381998, Left to Solve definitions (OMA.S_mo_381998.main)
+    lean: MO381998.answer
+    module: Challenge
+    status: proved
+    note: The source repository's MO381998.lean statement.
+acknowledgements: >-
+  Mathlib (simple graphs, chromatic numbers, connectivity); Dominic van der Zypen for the question; on paper:
+  Ivančo for the results from which the source derives the Hadwiger numbers of cycle and path complements,
+  Fowler, Li and Pavelescu for the cycle value (via wheels), Pedersen, Plummer and Toft for vertex-criticality.

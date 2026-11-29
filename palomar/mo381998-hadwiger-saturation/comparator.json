@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MO381998Check.check_connected",
+    "MO381998Check.check_not_complete",
+    "MO381998Check.check_chromatic",
+    "MO381998Check.check_vertex_critical",
+    "MO381998Check.check_eta",
+    "MO381998Check.check_eta_add_edge",
+    "MO381998Check.check_answer",
+    "MO381998.answer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
