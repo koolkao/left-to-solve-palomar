@@ -105,6 +105,116 @@ theorem fair_traversal_gpGraph (m : ℕ) [NeZero m] (k : ℤ) (hm : 3 ≤ m)
     HasFairTraversal (gpGraph m k) := by
   rw [gpGraph_eq]; exact (hasFairTraversal_iff _).2 (FTGP102.ft_gp_all m k hm H)
 
+/-- **Proposition 9.4 (in Theorem 9.9, the case a = 1)**: `GP(k² + 1, k)` for every even `k ≥ 4`. -/
+theorem fair_traversal_gp_sq_add_one (m : ℕ) [NeZero m] (k : ℕ) (hk : 4 ≤ k) (he : Even k) (hm : m = k ^ 2 + 1) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.prop9_4 m k hk he hm)
+
+/-- **Proposition 9.6 (in Theorem 9.9, b = 2)**: `GP(a² + 4, k)` for every odd `a ≥ 5` and `2k ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_b2 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (ha : 5 ≤ a) (hodd : Odd a) (hm : m = a ^ 2 + 4)
+    (hk : (m : ℤ) ∣ 2 * k + a ∨ (m : ℤ) ∣ 2 * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.prop9_6'' m a k ha hodd hm hk)
+
+/-- **Theorem 9.9, b = 4**: `GP(a² + 16, k)` for every odd `a` and `4k ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_b4 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (hm : m = a ^ 2 + 16)
+    (hk : (m : ℤ) ∣ 4 * k + a ∨ (m : ℤ) ∣ 4 * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_b4 m a k hodd hm hk)
+
+/-- **Theorem 9.9, b = 6**: `GP(a² + 36, k)` for every odd `a`, `3 ∤ a` and `6k ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_b6 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h3 : a % 3 ≠ 0) (hm : m = a ^ 2 + 36)
+    (hk : (m : ℤ) ∣ 6 * k + a ∨ (m : ℤ) ∣ 6 * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_b6 m a k hodd h3 hm hk)
+
+/-- **Theorem 9.9, b = 8**: `GP(a² + 64, k)` for every odd `a` and `8k ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_b8 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (hm : m = a ^ 2 + 64)
+    (hk : (m : ℤ) ∣ 8 * k + a ∨ (m : ℤ) ∣ 8 * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_b8 m a k hodd hm hk)
+
+/-- **Theorem 9.9, b = 10**: `GP(a² + 100, k)` for every odd `a`, `5 ∤ a` and `10k ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_b10 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h5 : a % 5 ≠ 0) (hm : m = a ^ 2 + 100)
+    (hk : (m : ℤ) ∣ 10 * k + a ∨ (m : ℤ) ∣ 10 * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_b10 m a k hodd h5 hm hk)
+
+/-- **Theorem 9.11, b = 12**: `GP(a² + 144, k)` for every odd `a`, `3 ∤ a` and `12k ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_b12 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h3 : a % 3 ≠ 0) (hm : m = a ^ 2 + 144)
+    (hk : (m : ℤ) ∣ 12 * k + a ∨ (m : ℤ) ∣ 12 * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_b12 m a k hodd h3 hm hk)
+
+/-- **Theorem 9.11, b = 14**: `GP(a² + 196, k)` for every odd `a`, `7 ∤ a`, `a ≠ 15` (`(15, 14)` is in `fair_traversal_gp_unif`) and `14k ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_b14 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h7 : a % 7 ≠ 0) (hex : a ≠ 15) (hm : m = a ^ 2 + 196)
+    (hk : (m : ℤ) ∣ 14 * k + a ∨ (m : ℤ) ∣ 14 * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_b14 m a k hodd h7 hex hm hk)
+
+/-- **Theorem 9.11, b = 16**: `GP(a² + 256, k)` for every odd `a` and `16k ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_b16 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (hm : m = a ^ 2 + 256)
+    (hk : (m : ℤ) ∣ 16 * k + a ∨ (m : ℤ) ∣ 16 * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_b16 m a k hodd hm hk)
+
+/-- **Theorem 9.11, b = 18**: `GP(a² + 324, k)` for every odd `a`, `3 ∤ a` and `18k ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_b18 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h3 : a % 3 ≠ 0) (hm : m = a ^ 2 + 324)
+    (hk : (m : ℤ) ∣ 18 * k + a ∨ (m : ℤ) ∣ 18 * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_b18 m a k hodd h3 hm hk)
+
+/-- **Theorem 9.12**: `GP(a² + b², k)` for every even `b ≥ 4`, every `a ≥ 3` with `a ≡ ±1 (mod b)` and `bk ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_unif (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hb : 4 ≤ b) (hbe : b % 2 = 0) (ha3 : 3 ≤ a)
+    (ha : a % b = 1 ∨ a % b = b - 1) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_unif m a b k hb hbe ha3 ha hm hk)
+
+/-- **Theorem 9.13 (E)**: `GP(a² + b², k)` for even `b ≥ 8` with `3 ∤ b`, `a ≡ b + 3 (mod 2b)` and `bk ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_unifE (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hb : 4 ≤ b) (hbe : b % 2 = 0) (hb3 : b % 3 ≠ 0)
+    (hb8 : 8 ≤ b) (ha : a % (2 * b) = b + 3) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_unifE m a b k hb hbe hb3 hb8 ha hm hk)
+
+/-- **Theorem 9.13 (F)**: `GP(a² + b², k)` for even `b ≥ 8` with `3 ∤ b`, `a ≡ b − 3 (mod 2b)` and `bk ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_unifF (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hb : 8 ≤ b) (hbe : b % 2 = 0) (hb3 : b % 3 ≠ 0)
+    (ha : a % (2 * b) = b - 3) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_unifF m a b k hb hbe hb3 ha hm hk)
+
+/-- **Theorem 9.13 (T1)**: `GP(a² + b², k)` for `b ≥ 8` with `b ≡ 2 (mod 6)`, `a ≡ (b + 1)/3 (mod 2b)` and `bk ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_unifT1 (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hb : 8 ≤ b) (hb6 : b % 6 = 2)
+    (ha : a % (2 * b) = (b + 1) / 3) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_unifT1 m a b k hb hb6 ha hm hk)
+
+/-- **Theorem 9.13 (T2)**: `GP(a² + b², k)` for `b ≥ 18` with `b ≡ 0 (mod 6)`, `gcd((b − 3)/3, b) = 1`, `a ≡ (b − 3)/3 (mod 2b)` and
+`bk ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_unifT2 (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hb : 18 ≤ b) (hb6 : b % 6 = 0)
+    (hcop : Nat.gcd ((b - 3) / 3) b = 1) (ha : a % (2 * b) = (b - 3) / 3) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_unifT2 m a b k hb hb6 hcop ha hm hk)
+
+/-- **Theorem 9.14 (J)**: `GP(a² + b², k)` for even `b ≥ 8` with `3 ∤ b`, `a ≡ 2b − 3 (mod 2b)` and `bk ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_unifJ (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hbe : b % 2 = 0) (hb3 : b % 3 ≠ 0)
+    (hb8 : 8 ≤ b) (ha : a % (2 * b) = 2 * b - 3) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_unifJ m a b k hbe hb3 hb8 ha hm hk)
+
+/-- **Theorem 9.14 (K)**: `GP(a² + b², k)` for even `b ≥ 8` with `3 ∤ b`, `a ≡ 3 (mod 2b)`, `a > 3` and `bk ≡ ±a (mod m)`. -/
+theorem fair_traversal_gp_unifK (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hbe : b % 2 = 0) (hb3 : b % 3 ≠ 0)
+    (hb8 : 8 ≤ b) (ha : a % (2 * b) = 3) (ha3 : 3 < a) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) :
+    HasFairTraversal (gpGraph m k) :=
+  (hasFairTraversal_iff _).2 (FTCheck.family_unifK m a b k hbe hb3 hb8 ha ha3 hm hk)
+
+
 /-- **Theorem 2 (Geodesic Deletion and Cartesian products)**: if `G₁` and `G₂` are connected and `G₂`
 satisfies the conclusion of #334, then so does `G₁ □ G₂`. -/
 theorem geodesicDeletion_boxProd {α β : Type*} (G₁ : SimpleGraph α) (G₂ : SimpleGraph β)

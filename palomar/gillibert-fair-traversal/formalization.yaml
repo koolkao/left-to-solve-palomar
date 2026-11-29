@@ -11,6 +11,10 @@ project:
     of finite abelian groups, Cartesian products, Cayley graphs of dihedral, dicyclic, generalized dihedral and
     generalized dicyclic groups and of index-2 power-map extensions Gamma(A, k, z) under condition (O), and for the
     generalized Petersen graphs GP(m, k) with k^2 = 1 (mod m), or k^2 = -1 (mod m) with m even, or GP(10, 2).
+    Version 2 adds families in the remaining (open) case k^2 = -1 (mod m), m odd: GP(m, k) with m = a^2 + b^2 and
+    bk = +-a (mod m) for a = 1 with even k >= 4 (Proposition 9.4), b = 2 with odd a >= 5 (Proposition 9.6), every
+    primitive pair with even 4 <= b <= 18 (Theorems 9.9 and 9.11), every even b >= 4 with a = +-1 (mod b) (Theorem 9.12), and the residue classes
+    of a modulo 2b of Theorems 9.13 ((E), (F), (T1), (T2)) and 9.14 ((J), (K)).
     Geodesic Deletion is proved for Cartesian products, connected Cayley graphs of finite abelian groups, and abelian
     Cayley graphs of degree at least six. Both conjectures remain open.
   authors:
@@ -32,14 +36,16 @@ sources:
   authors:
   - Ming-Chih Kao
   type: original-proof
-  id: https://github.com/koolkao/gillibert-fair-traversal-abelian/tree/06c3a8732759afca38331762b76113135e475ac6
+  id: https://github.com/koolkao/gillibert-fair-traversal-abelian/tree/83cd7f03e4e65f6dc8d8a5129acd3402f8efe239
   location: https://github.com/koolkao/gillibert-fair-traversal-abelian (NOTE.md, the Lean files, Check.lean), commit
-    06c3a8732759afca38331762b76113135e475ac6 (v1.7.0), 28 Nov 2026; concept DOI 10.5281/zenodo.24605477
+    83cd7f03e4e65f6dc8d8a5129acd3402f8efe239 (v1.18.0), 29 Nov 2026 (version 1 of this entry used v1.7.0, commit
+    06c3a8732759afca38331762b76113135e475ac6); concept DOI 10.5281/zenodo.24605477
   relationship: other
   note: >-
     The results, their paper proofs (NOTE.md) and the Lean proofs were first published together in this public
-    repository (v1.0.0 on 27 Nov 2026, Theorems 1-3; later versions added Theorems 4-9). This entry ports its nine Lean
-    modules from Lean v4.33.1 to v4.36.0 and the module system and states the results as in its Check.lean. Known
+    repository (v1.0.0 on 27 Nov 2026, Theorems 1-3; later versions added Theorems 4-9, and v1.9.0-v1.18.0 (28-29 Nov
+    2026) the open-case results of NOTE.md section 9.4). This entry ports its Lean modules from Lean v4.33.1 to v4.36.0
+    and the module system and states the results as in its Check.lean. Known
     ingredients are credited there (NOTE.md section 12): Weber 1988 (core contained in the Weber set; Lemma 4),
     Mader 1971 (Lemma 3 in substance), Witte 1982 (Hamiltonian paths in the Cayley graphs of Theorems 7 and 8),
     Frucht-Graver-Watkins 1971 (vertex-transitive generalized Petersen graphs), Nedela-Skoviera 1995 (Cayley
@@ -89,12 +95,16 @@ sources:
   license: unknown
   author_endorsement: not-contacted
 related_formalizations:
-- id: https://github.com/koolkao/gillibert-fair-traversal-abelian/tree/06c3a8732759afca38331762b76113135e475ac6
+- id: https://github.com/koolkao/gillibert-fair-traversal-abelian/tree/83cd7f03e4e65f6dc8d8a5129acd3402f8efe239
   relationship: adapts
   note: >-
-    The original public Lean development (same author, Lean v4.33.1, Mathlib 0df444a, without the module system).
-    This entry ports its nine proof modules (FTAbelian, GDProduct, FTProduct, GDAbelian, FTDihedral, FTPower, FTGP,
-    FTGPNeg, FTGP102) to Lean v4.36.0 and the module system, and replaces the groups FTDih.Dih / FTDih.Pw in the
+    The original public Lean development (same author, Lean v4.33.1, Mathlib 0df444a, without the module system),
+    v1.18.0. This entry ports its proof modules to Lean v4.36.0 and the module system: the nine of version 1
+    (FTAbelian, GDProduct, FTProduct, GDAbelian, FTDihedral, FTPower, FTGP, FTGPNeg, FTGP102; unchanged since v1.7.0
+    apart from one docstring) and, new in version 2, the 92 open-case modules (FTGPCert, FTGPFam, FTGPFamSteps, the 72
+    generated FTGPB* modules and the 17 FTGPUnif* modules), mechanically (module header,
+    public imports, public section); FairTraversal/OpenCase.lean copies the open-case theorems of its Check.lean.
+    It also replaces the groups FTDih.Dih / FTDih.Pw in the
     statements of Theorems 7 and 8 by their multiplication written out on A x Bool (FairTraversal/Main.lean proves
     the two agree).
 - id: https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/14143
@@ -111,10 +121,15 @@ related_formalizations:
     (source repository v1.0.0); #13005 appears to be independent work.
 status:
   scope: >-
-    The twelve theorems of Challenge.lean (Theorems 1, 2, 3, 5, 6, 7, 8 and 9 of the source repository, Theorem 1 and
-    Theorem 5 also in the form of the Left to Solve statements with a labelling hypothesis added). Not claimed: the
-    two conjectures; the paper-only results of the source repository (Theorem 1', Theorem 5', the sharper form of
-    Theorem 8, Corollary 8' for abstract groups, Propositions 9.4 and 9.5 on the open case k^2 = -1 (mod m) with m odd).
+    The 29 theorems of Challenge.lean: Theorems 1, 2, 3, 5, 6, 7, 8 and 9 of the source repository (Theorem 1 and
+    Theorem 5 also in the form of the Left to Solve statements with a labelling hypothesis added), and, new in version
+    2, the Fair Traversal conclusions of Propositions 9.4 and 9.6 and Theorems 9.9 (b <= 10), 9.11 (b = 12, 14, 16, 18),
+    9.12, 9.13 and 9.14 for GP(m, k) in the open case k^2 = -1 (mod m), m odd. Lean checks a Hamiltonian path with at
+    least (2m - 1)/3 spokes and Fair Traversal; the exact spoke counts and the identification of the Lean paths with
+    the paper's row-and-domino rules are the paper's. Not claimed: the two conjectures; the open case in general; the
+    paper-only or computer-only results of the source repository (Theorem 1', Theorem 5', the sharper form of Theorem
+    8, Corollary 8' for abstract groups, Proposition 9.5 in general, Theorem 9.14 (K) for a = 3 (where the paper rule covers only b not = 8 (mod 12)), the computer-checked
+    rules for b = 20, 22).
     No axioms beyond propext, Classical.choice and Quot.sound (GP(10, 2) by ordinary kernel decide, no native_decide);
     the only sorries are the deliberate ones in Challenge.lean.
   sorry_count: 0
@@ -125,16 +140,19 @@ automation:
   - method: agent
     models:
     - Claude Opus 5.5
+    - Claude Fable 5.2
     framework: Claude Code
     tool_setup: >-
       Claude Code agents, directed by the owner, found the results, wrote the paper proofs, the Lean proofs, this
       Palomar port and this metadata. Other models contributed in brainstorms and refereeing (Claude Fable: the band
       construction of Theorem 9 and Propositions 9.4/9.5; Gemini 4 Neon: the proof idea of Theorem 7; Astra 6.2 and
-      Gemini 4 Neon: independent reviews of the releases). The source repository was built with lake build on Lean
+      Gemini 4 Neon: independent reviews of the releases; Claude Fable 5.2 wrote
+      the paper proofs of Theorems 9.12-9.14, refereed by Astra 6.2; the domino rules of Theorems 9.9 and 9.11 were
+      found by computer search and their Lean modules generated by scripts in the source repository). The source repository was built with lake build on Lean
       v4.33.1; this entry was built with lake build and checked with lake comparator (Lean kernel, NanoDa, con-ron) on
       Lean v4.36.0 on macOS with its bwrap sandbox disabled, since bwrap is Linux-only.
     cost:
-      wall_time: about two days of agent time (27-28 Nov 2026), plus about 1 h for this port
+      wall_time: about three days of agent time (27-29 Nov 2026), plus a few hours for this port (most of it building the generated modules)
       spend_usd: subscription-based
       hardware: local machine
     prompting_notes: >-
@@ -157,7 +175,14 @@ fidelity:
     labelling implies it. Theorem 8 writes the group Gamma(A, k, z) on A x Bool through its multiplication pwMul and
     inverse pwInv; the hypotheses k . k . a = a and k . z = z make it a group. In Theorem 2 the binders are Type* (more
     general than #334's Type) and no finiteness or vertex-transitivity is assumed. Theorem 6 allows infinite abelian
-    groups.
+    groups. In the open-case theorems (version 2) the source's attached representation m = a^2 + b^2 of k is
+    given by its defining congruence bk = +-a (mod m) (as divisibility in Z), with the parity and residue conditions
+    on a and b written with % (Even/Odd in fair_traversal_gp_sq_add_one and fair_traversal_gp_b2; Proposition 9.4 is
+    stated directly with m = k^2 + 1); k^2 = -1 (mod m) and m odd follow from these hypotheses and are not assumed.
+    The compared conclusions are Fair Traversal only, not the paper's exact spoke counts or its row-and-domino paths.
+    Restrictions relative to the paper: Proposition 9.4 for k >= 4 and Proposition 9.6 for a >= 5 (GP(5, 2), GP(13, 5)
+    are not among the compared statements); b = 14 excludes a = 15 (covered by Theorem 9.12); Theorem 9.14 (K) only
+    for a > 3.
 review:
   status: self-assessed
   reviewers:
@@ -166,7 +191,11 @@ review:
   notes: >-
     lake comparator accepted Solution against Challenge locally (Lean kernel, NanoDa and con-ron, without the bwrap
     sandbox). The source repository's releases were reviewed by Astra 6.2 and Gemini 4 Neon (reviews/ and
-    REVIEW-RESPONSES.md there). No independent human mathematical review.
+    REVIEW-RESPONSES.md there). No independent human mathematical review. Version 1 is PALOMAR-2026-11-28-000040 v1
+    (Theorems 1-3, 5-9). Version 2 adds the open-case theorems; the owner approved submitting it (29 Nov 2026, UTC)
+    but did not separately review this metadata. Before submission, Astra 6.2 and Gemini 4 Neon reviewed the v2 Challenge,
+    metadata and README (29 Nov 2026, UTC): both found the 17 new statements faithful to (or weaker than) the
+    paper statements and non-vacuous, and asked for scope and wording fixes, which were applied.
 alignment:
   namespace: FairTraversal
   statements:
@@ -200,6 +229,74 @@ alignment:
     status: proved
   - source: Theorem 9
     lean: FairTraversal.fair_traversal_gpGraph
+    module: Challenge
+    status: proved
+  - source: Proposition 9.4 (Theorem 9.9, a = 1)
+    lean: FairTraversal.fair_traversal_gp_sq_add_one
+    module: Challenge
+    status: proved
+  - source: Proposition 9.6 (Theorem 9.9, b = 2)
+    lean: FairTraversal.fair_traversal_gp_b2
+    module: Challenge
+    status: proved
+  - source: Theorem 9.9, b = 4
+    lean: FairTraversal.fair_traversal_gp_b4
+    module: Challenge
+    status: proved
+  - source: Theorem 9.9, b = 6
+    lean: FairTraversal.fair_traversal_gp_b6
+    module: Challenge
+    status: proved
+  - source: Theorem 9.9, b = 8
+    lean: FairTraversal.fair_traversal_gp_b8
+    module: Challenge
+    status: proved
+  - source: Theorem 9.9, b = 10
+    lean: FairTraversal.fair_traversal_gp_b10
+    module: Challenge
+    status: proved
+  - source: Theorem 9.11, b = 12
+    lean: FairTraversal.fair_traversal_gp_b12
+    module: Challenge
+    status: proved
+  - source: Theorem 9.11, b = 14 (a /= 15; (15, 14) is covered by fair_traversal_gp_unif)
+    lean: FairTraversal.fair_traversal_gp_b14
+    module: Challenge
+    status: proved
+  - source: Theorem 9.11, b = 16
+    lean: FairTraversal.fair_traversal_gp_b16
+    module: Challenge
+    status: proved
+  - source: Theorem 9.11, b = 18
+    lean: FairTraversal.fair_traversal_gp_b18
+    module: Challenge
+    status: proved
+  - source: Theorem 9.12
+    lean: FairTraversal.fair_traversal_gp_unif
+    module: Challenge
+    status: proved
+  - source: Theorem 9.13 (E)
+    lean: FairTraversal.fair_traversal_gp_unifE
+    module: Challenge
+    status: proved
+  - source: Theorem 9.13 (F)
+    lean: FairTraversal.fair_traversal_gp_unifF
+    module: Challenge
+    status: proved
+  - source: Theorem 9.13 (T1)
+    lean: FairTraversal.fair_traversal_gp_unifT1
+    module: Challenge
+    status: proved
+  - source: Theorem 9.13 (T2)
+    lean: FairTraversal.fair_traversal_gp_unifT2
+    module: Challenge
+    status: proved
+  - source: Theorem 9.14 (J)
+    lean: FairTraversal.fair_traversal_gp_unifJ
+    module: Challenge
+    status: proved
+  - source: Theorem 9.14 (K), a > 3
+    lean: FairTraversal.fair_traversal_gp_unifK
     module: Challenge
     status: proved
   - source: Theorem 2
