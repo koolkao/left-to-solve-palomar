@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: v0.4
+project:
+  name: Circular-arc graphs are chromatic-choosable (Rongchuan Tao's Theorem 1.1), a Lean formalization of Tao's proof
+  description: >-
+    A Lean 4 formalization of Theorem 1.1 of Rongchuan Tao, List colouring of circular-arc graphs
+    (arXiv:2611.20947v1, 16 Nov 2026): for every finite circular-arc graph G, the chromatic number equals the
+    list chromatic number, chi(G) = chi_L(G). This answers MathOverflow question 456166, which reports it as a conjecture
+    of Prowse and Woodall (Graphs Combin. 19 (2003)). The theorem and its proof are Tao's; this entry contributes only
+    the formalization, which follows his argument: Tao's Lemma 3.1 (an equal-size case of Schauz's coefficient
+    formula, derived here from Mathlib's Lagrange.coeff_eq_sum), the graph polynomial over extended arcs, Mathlib's
+    combinatorial Nullstellensatz, and Tao's arc-extension step (each arc extended to the next start of its
+    colour class, encoded as a strict minimiser of the forward distance). Two statements are compared:
+    isKChoosable_of_colorable (a k-colourable circular-arc graph, given by an indexed family of arcs of R/Z, is
+    k-choosable, for every k) and tao_theorem_1_1 (chi(G) = chi_L(G) for the intersection graph of a set of
+    distinct nonempty closed arcs of AddCircle 1, with Mathlib's chromatic number and a list chromatic number
+    defined in the Challenge).
+  authors:
+  - Ming-Chih Kao
+  license: Apache-2.0
+  responsible_maintainers:
+  - Ming-Chih Kao
+classification:
+  arxiv:
+  - "math.CO"
+  msc2020:
+  - "05C15"
+  - "05C31"
+sources:
+- title: List colouring of circular-arc graphs
+  authors:
+  - Rongchuan Tao
+  type: paper
+  id: arXiv:2611.20947
+  location: arXiv preprint arXiv:2611.20947v1 (16 Nov 2026), Theorem 1.1, Lemma 3.1 and §3
+  relationship: formalizes
+  note: >-
+    formalizes: the theorem and the proof are Tao's. The Lean proof follows his argument (Lemma 3.1, the graph
+    polynomial, the Combinatorial Nullstellensatz, the extension of arcs within colour classes). It differs in
+    presentation only: the extended arcs T_w and the auxiliary graph H are never built as sets (a point lies on
+    T_w when w is the strict minimiser of Int.fract (x - a_z) over its colour class); the colouring is first
+    reduced to the least number k0 <= k of colours, so that every colour class is nonempty, and the lists are
+    shrunk to k0 elements; the coefficient is computed with the fixed colour set {0, ..., k0 - 1}. The paper is
+    an unrefereed preprint; the formalization does not rely on its correctness.
+  author_endorsement: not-contacted
+- title: Is the choosability/list chromatic number of a circular arc graph equal to its chromatic number?
+  type: web discussion
+  location: https://mathoverflow.net/questions/456166 (asked by CTVK, 2023)
+  relationship: background
+  note: The question that Tao's theorem answers (yes).
+  author_endorsement: n/a
+- title: Choosability of Powers of Circuits
+  authors:
+  - A. Prowse
+  - D. R. Woodall
+  type: paper
+  id: doi:10.1007/s00373-002-0486-8
+  location: Graphs and Combinatorics 19 (2003), 137–144
+  relationship: background
+  note: >-
+    Proved chi_L = chi for powers of cycles; according to MathOverflow 456166 they conjectured the equality
+    for all circular-arc graphs (the Prowse–Woodall conjecture).
+  author_endorsement: n/a
+related_formalizations:
+- id: https://github.com/koolkao/tao-circular-arc-lean/tree/9caa3a4b6f3a6573e2c131ed03342c025069d401
+  relationship: adapts
+  note: >-
+    The original public Lean development (same author, v1.0.2, Lean v4.33.1, Mathlib 0df444a; Zenodo concept
+    doi:10.5281/zenodo.24628619), not in the module system. Its OMA.S_mo_456166.main is
+    isKChoosable_of_colorable here, and its Check.lean theorem TaoCheck.tao_theorem_1_1 is tao_theorem_1_1.
+- id: https://github.com/LeanPool/lean-pool/tree/a81b589c8a852c75d03cff1ac873920cb8bc8441/LeanPool/CircularArcChoosability
+  relationship: adapts
+  note: >-
+    The same author's port of that development to Lean v4.36.0 and the module system, merged into LeanPool as
+    the project CircularArcChoosability (LeanPool PR #1072, 28 Nov 2026). This entry copies its six files
+    (Defs and five proof files) (module paths LeanPool.CircularArcChoosability.* renamed TaoCircularArc.*, licence headers
+    normalised); the proofs are unchanged.
+status:
+  scope: >-
+    Both compared theorems are for every finite vertex type (in any universe); isKChoosable_of_colorable is for
+    every k. Tao's Theorem 1.1 is formalized in full. Not formalized: the rest of the paper (its discussion and remarks). The solution uses
+    no axioms beyond propext, Classical.choice and Quot.sound (axioms: [] lists no further axioms); sorry_count refers to the
+    solution, and the only sorries are the deliberate ones in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    framework: Claude Code
+    tool_setup: >-
+      Claude Code agents, directed by the owner, wrote the Lean proof from Tao's paper, the v4.36 port and this
+      metadata. The source repository was built with lake build on Lean v4.33.1 / Mathlib 0df444a; this entry
+      was built with lake build on Lean v4.36.0 / Mathlib fc4f59e and checked with lake comparator (Lean kernel,
+      NanoDa, con-ron) on macOS with its bwrap sandbox disabled, since bwrap is Linux-only.
+    cost:
+      wall_time: 'about half a day of agent time (28 Nov 2026), plus about 1 h for this Palomar entry'
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: >-
+      Goal-level instructions only: the owner chose the problem (formalize Tao's new proof), set the working
+      rules (reuse licensed open-source code with credit, machine-checked proofs with the standard axioms only,
+      independent AI reviews before any public release) and asked the agents to formalize it; the owner gave no
+      mathematical hints.
+  spend_usd: subscription-based
+  notes: >-
+    The owner directed the work at the level of goals and policy and did not write Lean or mathematics.
+    Correctness rests on machine checking: Comparator accepted Solution against Challenge with three kernels
+    and only the axioms propext, Classical.choice and Quot.sound. Statement faithfulness rests on the Challenge, which defines arcs, circular-arc graphs, choosability
+    and the list chromatic number from scratch in Mathlib vocabulary, and on model reviews of the statement.
+fidelity:
+  divergences: >-
+    Finite graphs only, as in the paper. Arcs of length 0 (points) and of length >= 1 (the whole circle) are
+    allowed, as nonempty closed arcs. In isKChoosable_of_colorable a circular-arc graph is given by an
+    indexed family of arcs of R/Z (start a, length l >= 0, x on the arc iff Int.fract (x - a) <= l), so two
+    vertices may carry the same arc; this includes every set-of-arcs representation. tao_theorem_1_1 uses the paper's set of arcs
+    (distinct vertices carry distinct arcs, as subsets of AddCircle 1). Lists are finite sets of natural
+    numbers (natural-number colours suffice: the union of the lists on a finite graph is finite and can be
+    relabelled in N). chi_L is defined in the Challenge as the least k
+    for which every k-list assignment has a proper list colouring (Nat sInf; it is finite for a finite graph);
+    chi is Mathlib's SimpleGraph.chromaticNumber in ENat. IsKChoosable is adapted from
+    SimpleGraph.IsKChoosable of formal-conjectures (Apache-2.0).
+review:
+  status: self-assessed
+  reviewers:
+  - Astra 6.2 (OpenAI model, read-only review of the source repository's statement and of this Challenge)
+  - Gemini 4 Neon (Google model, read-only review of this Challenge)
+  notes: >-
+    lake comparator accepted Solution against Challenge locally (Lean kernel, NanoDa and con-ron, without the
+    bwrap sandbox). A model review of the source repository's statement (Astra 6.2, 28 Nov 2026) asked for the
+    set-of-arcs form (distinct arcs) in the independent check; that is tao_theorem_1_1 here. Two model reviews of
+    this entry's Challenge, metadata and README (Astra 6.2 and Gemini 4 Neon, 29 Nov 2026 UTC) found the
+    statements faithful (no vacuity or junk-value loophole, both at least as strong as Theorem 1.1) and the credit
+    to Tao correct, and asked for wording fixes in the documentation and metadata, all applied. No independent
+    human mathematical review. The owner approved submitting this entry (29 Nov 2026, UTC) but did not separately review this metadata; that approval was not a
+    mathematical review.
+alignment:
+  namespace: CircularArcChoosability
+  statements:
+  - source: Tao, Theorem 1.1, in the form k-colourable implies k-choosable
+    lean: CircularArcChoosability.isKChoosable_of_colorable
+    module: Challenge
+    status: proved
+    note: The source repository's OMA.S_mo_456166.main (indexed family of arcs).
+  - source: Tao, Theorem 1.1 (chi(G) = chi_L(G))
+    lean: CircularArcChoosability.tao_theorem_1_1
+    module: Challenge
+    status: proved
+    note: The source repository's Check.lean statement TaoCheck.tao_theorem_1_1 (a set of distinct arcs).
+acknowledgements: >-
+  Rongchuan Tao, whose theorem and proof are formalized here; Mathlib (in particular the combinatorial
+  Nullstellensatz and Lagrange interpolation); formal-conjectures (Apache-2.0) for the definition of
+  IsKChoosable; LeanPool, where the v4.36 port was merged (PR #1072; a repository review, not a mathematical review).

@@ -9,7 +9,8 @@ Ming-Chih Kao (GitHub: koolkao) submitted to Left to Solve
 published in his own public repositories (github.com/koolkao/mo505921-tanh-dominance,
 friedan-entropy-inequality, feige-lean, gillibert-equal-halves-counterexample,
 kimberling-copula-inequality, mo451543-jensen-slack, mo478827-binomial-monotone,
-mo184460-hellinger-tv, mo503314-two-primes, gillibert-fair-traversal-abelian). The merged Left to Solve files themselves are archived in the companion
+mo184460-hellinger-tv, mo503314-two-primes, gillibert-fair-traversal-abelian,
+tao-circular-arc-lean). The merged Left to Solve files themselves are archived in the companion
 repository left-to-solve-proofs. Ming-Chih Kao licenses his contributions under the Apache License,
 Version 2.0.
 
@@ -21,6 +22,14 @@ The problem statements and the definitions they use come from formal-conjectures
 licensed under the Apache License, Version 2.0. They are adapted (with the original copyright lines and
 a statement of the changes) in palomar/*/Challenge.lean and palomar/*/*/Defs.lean. Two short lemmas
 copied from the same files (lebesgueFunction_eq, localTime_le_maxLocalTime) are marked in the files that contain them.
+
+palomar/tao-circular-arc
+------------------------
+The theorem formalized there and its proof are due to Rongchuan Tao (List colouring of circular-arc graphs,
+arXiv:2611.20947, 2026); the Lean formalization is Ming-Chih Kao's. The definition IsKChoosable
+(TaoCircularArc/Defs.lean and Challenge.lean) is adapted from SimpleGraph.IsKChoosable in formal-conjectures
+(FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean), Copyright 2026 The Formal
+Conjectures Authors, licensed under the Apache License, Version 2.0; both files say so in their headers.
 
 Hadamard sequence data
 ----------------------

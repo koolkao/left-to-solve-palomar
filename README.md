@@ -11,8 +11,8 @@
   **left-to-solve-proofs** (`lefttosolve/complete/`); each entry here is a port of them to Lean v4.36.0 and the
   module system. The two repositories are separate because Palomar checks every `.lean` file of a submitted
   repository for a `module` header, which the archived v4.33.1 files do not have.
-- **Entries ported from the owner's own repositories** (six entries added 27 Nov 2026, five on 28 Nov 2026): answers to
-  MathOverflow questions and to recent conjectures, and one formalization of a recent published proof. Each
+- **Entries ported from the owner's own repositories** (six entries added 27 Nov 2026, five on 28 Nov 2026, more from 29 Nov 2026): answers to
+  MathOverflow questions and to recent conjectures, and formalizations of recent published proofs (Ling's, Tao's). Each
   entry ports the Lean development of a public `koolkao/*` repository, named at a full commit in its README and
   `formalization.yaml`, to the module system. Those repositories are recorded as sources and related
   formalizations, not as `repository.substantive_formalization`: each entry contains the whole proof, and
@@ -53,6 +53,7 @@ relicensed here. PR #1352 credited that reuse.
 | `mo184460-hellinger-tv` | Hellinger ≤ total variation for truncated Gaussians, and the log-concave cosh/sinh inequality behind it (MathOverflow 184460) | `MO184460.answer`, `.answer_strict`, `.chain_interval`, `.thm3`, `.thm3_strict` | `mo184460-hellinger-tv` (`b2b49dc`) | original |
 | `mo503314-two-primes` | The odd-d conjecture of MathOverflow 503314: the product identity forces ⟨r₁⟩ = ⟨r₂⟩ in (ℤ/m)^× | `MO503314.mo503314` | `mo503314-two-primes` (`566defa`, ported from Lean v4.33.1) | original |
 | `gillibert-fair-traversal` | Partial results on Gillibert's Fair Traversal and Geodesic Deletion conjectures: abelian, dihedral, dicyclic and power-map Cayley graphs, products, generalized Petersen graphs GP(m, k) (k² ≡ 1; k² ≡ −1, m even; GP(10, 2)) | `FairTraversal.fair_traversal_*` (8), `.geodesicDeletion_*` (4) | `gillibert-fair-traversal-abelian` (`06c3a87`, v1.7.0, ported from Lean v4.33.1) | original (Theorem 5: concurrent with the earlier public PR #14143, credited) |
+| `tao-circular-arc` | Circular-arc graphs are chromatic-choosable, χ = χ_L (Rongchuan Tao, arXiv:2611.20947, Theorem 1.1; the mathematics is Tao's, this entry formalizes his proof) | `CircularArcChoosability.isKChoosable_of_colorable`, `.tao_theorem_1_1` | `tao-circular-arc-lean` (`9caa3a4`, v1.0.2, ported from Lean v4.33.1; the same port is LeanPool's `CircularArcChoosability`) | source-based (`formalizes` Tao) |
 
 In these entries `Challenge.lean` states the result itself (importing only Mathlib, with any definitions it
 needs written out and documented), not a formal-conjectures statement.
@@ -83,6 +84,8 @@ development in a library folder, `comparator.json`, `formalization.yaml` (v0.4),
 - `erdos-521-real-roots` and `gillibert-fair-traversal` (added 28 Nov 2026) were checked the same way: comparator
   about 4 min and 1.5 min. The Erdős 521 Challenge is the formal-conjectures statement copied line by line, plus one
   added variant; the Fair Traversal Challenge follows the source repository's independent `Check.lean`.
+- `tao-circular-arc` (added 29 Nov 2026) was checked the same way: `lake build`, then `lake comparator` accepted it with
+  the three kernels in about 2–3 min at 5.8 GB peak memory.
 
 To check an entry: `scripts/verify-entry.sh <entry>` (Linux with `bwrap`), or with `--no-sandbox`.
 
@@ -103,6 +106,8 @@ read-only reviews of the licensing text and of Challenge files (OpenAI Astra 6.2
 the six entries added on 27 Nov 2026 the owner gave goal-level direction only and no mathematical hints, and
 there has been no independent human mathematical review. The owner reviewed and approved the metadata of every
 entry (the account of authorship, AI use and review status) on 27 Nov 2026; that was not a mathematical review.
+For the entry added on 29 Nov 2026 (`tao-circular-arc`), the
+owner approved its submission but did not separately review its metadata; its `formalization.yaml` says so.
 
 ## Licence
 
