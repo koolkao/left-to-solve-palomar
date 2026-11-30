@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BehrensFisher.behrensFisher_conservative_samples",
+    "BehrensFisher.behrensFisher_conservative_oneSided_samples",
+    "BehrensFisher.behrensFisher_conservative",
+    "BehrensFisher.behrensFisher_conservative_oneSided",
+    "BehrensFisher.plugin_inequality",
+    "BehrensFisher.gaussian_concentration",
+    "BehrensFisher.fiducialHalfWidth_spec"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

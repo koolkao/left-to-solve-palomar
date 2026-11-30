@@ -12,9 +12,11 @@
   module system. The two repositories are separate because Palomar checks every `.lean` file of a submitted
   repository for a `module` header, which the archived v4.33.1 files do not have.
 - **Entries ported from the owner's own repositories** (six entries added 27 Nov 2026, five on 28 Nov 2026, more from 29 Nov 2026): answers to
-  MathOverflow questions and to recent conjectures, and formalizations of recent published proofs (Ling's, Tao's). Each
+  MathOverflow questions and to recent conjectures, and formalizations of recent published proofs (Ling's, Tao's,
+  Taraldsen's). Each
   entry ports the Lean development of a public `koolkao/*` repository, named at a full commit in its README and
-  `formalization.yaml`, to the module system. Those repositories are recorded as sources and related
+  `formalization.yaml`, to the module system; the exception is `taraldsen-behrens-fisher`, whose Lean development is
+  first published here. Those repositories are recorded as sources and related
   formalizations, not as `repository.substantive_formalization`: each entry contains the whole proof, and
   Palomar would apply its module-header check to a declared substantive repository, which those repositories
   (not in the module system) would fail.
@@ -65,6 +67,7 @@ relicensed here. PR #1352 credited that reuse.
 | `mo478393-counterexample` | The absolute-value inequality of MathOverflow 478393 is false: a counterexample in ℝ² (the source's d ≥ 3 and d = 1 results are not formalized) | `MO478393Check.not_conjecture`, `.not_conjecture_inside`, `.exists_counterexample_two`, `MO478393.disproof` | `mo478393-counterexample` (`496015c`, v1.0.0, ported from Lean v4.33.1) | original |
 | `mo381998-hadwiger-saturation` | MathOverflow 381998: the complement of C₉ is connected, non-complete and vertex-critical, and every added edge raises its Hadwiger number from 6 to 7 (the source's infinite family and census are not formalized) | `MO381998Check.check_*` (7), `MO381998.answer` | `mo381998-hadwiger-saturation` (`fd62668`, v1.0.0, Lean v4.36.0) | original |
 | `mo293913-coincidence-entropy` | MathOverflow 293913 for even q and P(X = Y) = ε < 1/q: the maximal joint entropy of independent X, Y (other cases not formalized) | `MO293913Check.theorem2`, `OMA.solution` | `mo293913-coincidence-entropy` (`263b08f`, v0.8.1; Lean files as in v0.2.0; ported from Lean v4.33.1) | original |
+| `taraldsen-behrens-fisher` | The Behrens–Fisher fiducial interval for any linear combination of normal means has coverage at least its nominal level (Gunnar Taraldsen, arXiv:2611.06987, with his Theorem 1, Proposition 1 and Lemma 1; the mathematics is Taraldsen's, this entry formalizes his proof, plus Student's theorem) | `BehrensFisher.behrensFisher_conservative_samples`, `.behrensFisher_conservative_oneSided_samples`, `.behrensFisher_conservative`, `.behrensFisher_conservative_oneSided`, `.plugin_inequality`, `.gaussian_concentration`, `.fiducialHalfWidth_spec` | none (written on Lean v4.36.0; first published here) | source-based (`formalizes` Taraldsen) |
 
 In these entries `Challenge.lean` states the result itself (importing only Mathlib, with any definitions it
 needs written out and documented), not a formal-conjectures statement.
@@ -103,6 +106,8 @@ development in a library folder, `comparator.json`, `formalization.yaml` (v0.4),
 - `mo479805-binomial-cdf-ratio` (29 Nov 2026): `lake comparator` accepted it in about 1.5 min at 6.0 GB.
 - `mo476278-concave-cv`, `mo478393-counterexample`, `mo381998-hadwiger-saturation`, `mo293913-coincidence-entropy`
   (29 Nov 2026): `lake comparator` accepted each in 1.5–3.5 min at 5.9 GB peak.
+- `taraldsen-behrens-fisher` (30 Nov 2026): `lake build` about 1 min; `lake comparator` accepted it with the three
+  kernels in about 3–3.5 min at 6.3 GB peak memory.
 
 To check an entry: `scripts/verify-entry.sh <entry>` (Linux with `bwrap`), or with `--no-sandbox`.
 
@@ -125,7 +130,8 @@ there has been no independent human mathematical review. The owner reviewed and 
 entry (the account of authorship, AI use and review status) on 27 Nov 2026; that was not a mathematical review.
 For the entries added on 29 Nov 2026 (`tao-circular-arc`, `mo479805-binomial-cdf-ratio`, `mo476278-concave-cv`,
 `mo478393-counterexample`, `mo381998-hadwiger-saturation`, `mo293913-coincidence-entropy`) and version 2 of `gillibert-fair-traversal` (29 Nov 2026), the
-owner approved their submission but did not separately review their metadata; each `formalization.yaml` says so.
+owner approved their submission but did not separately review their metadata; each `formalization.yaml` says so. The same holds for
+`taraldsen-behrens-fisher` (approved 30 Nov 2026).
 
 ## Licence
 

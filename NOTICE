@@ -32,6 +32,11 @@ arXiv:2611.20947, 2026); the Lean formalization is Ming-Chih Kao's. The definiti
 (FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean), Copyright 2026 The Formal
 Conjectures Authors, licensed under the Apache License, Version 2.0; both files say so in their headers.
 
+palomar/taraldsen-behrens-fisher
+--------------------------------
+The theorem formalized there and its proof are due to Gunnar Taraldsen (Validity of the Behrens–Fisher solution,
+arXiv:2611.06987, 2026); the Lean formalization, including the proof of Student's theorem, is Ming-Chih Kao's.
+
 Hadamard sequence data
 ----------------------
 The sequence data in palomar/hadamard-first-cases/ were regenerated from published tables: the numbers
