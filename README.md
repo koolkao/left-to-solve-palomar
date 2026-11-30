@@ -37,6 +37,12 @@ relicensed here. PR #1352 credited that reuse.
 | `erdos-1130-erdos-sqrt` | `Erdos1130.erdos_1130.variants.erdos_sqrt` | #981 |
 | `erdos-1044-fixed-degree-of-le-two` | `Erdos1044.erdos_1044.variants.fixed_degree_of_le_two` | #3188 |
 | `erdos-521-real-roots` | `Erdos521.erdos_521` (+ `Erdos521.erdos_521_with_multiplicity`, added) | #12504 (ported from v4.33.1; split into 7 modules) |
+| `erdos-522-number-real-roots` | `Erdos522.erdos_522.variants.number_real_roots` | #8980 |
+| `erdos-525-kashin` | `Erdos525.erdos_525.variants.kashin` | #7746 |
+| `bondy-longest-cycles-three` | `Arxiv.«2606.03696».bondy_conjecture.variants.three` | #5825 |
+| `bondy-longest-cycles-large-explicit` | `Arxiv.«2606.03696».bondy_conjecture.variants.large_explicit` | #7971 |
+| `erdos-975-upper-bound` | `Erdos975.erdos_975.variants.upper_bound` | #7441 |
+| `erdos-976-nagell-ricci` | `Erdos976.erdos_976.variants.nagell_ricci` | #6259 |
 
 ### Entries ported from `koolkao/*` repositories
 

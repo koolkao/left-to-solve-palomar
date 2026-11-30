@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: v0.4
+project:
+  name: "Bondy's longest-cycle conjecture for n ≥ 5k² + 7k (Ma–Ning–Zhao 2026, Theorem 1.1)"
+  description: >-
+    Lean 4 proof that for k ≥ 1, every k-connected graph on n ≥ 5k² + 7k vertices with minimum degree at least (n + k(k − 1))/(k + 1) has, for every longest cycle C, only paths with at most k − 1 vertices in G − V(C).
+  authors:
+  - Ming-Chih Kao
+  license: Apache-2.0
+  responsible_maintainers:
+  - Ming-Chih Kao
+classification:
+  arxiv:
+  - "math.CO"
+  msc2020:
+  - "05C38"
+  - "05C40"
+sources:
+- title: "Longest cycles and Dirac-type results in highly connected graphs"
+  authors:
+  - Jie Ma
+  - Bo Ning
+  - Ziyuan Zhao
+  type: paper
+  id: arXiv:2606.03696
+  location: "arXiv:2606.03696 (2026), Theorem 1.1 with n_k = 5k² + 7k"
+  relationship: independently-proves
+  note: >-
+    The theorem proved here. independently-proves: our formal proof does not follow the paper's route (average-degree Bondy–Jackson and Fan's lemmas); it uses the paper's counting claim (20) and Lemma 3.1, a residual lemma for lexicographically maximal pendant-path families in place of the DFS lemma, Menger's theorem (proved here, Göring's proof) and a shifted-successor degree count.
+  author_endorsement: n/a
+- title: formal-conjectures statement Arxiv.«2606.03696».bondy_conjecture.variants.large_explicit
+  type: other
+  id: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean
+  location: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean
+  relationship: background
+  note: >-
+    Source of the Lean statement (Apache-2.0). Challenge.lean copies this statement and the definitions
+    it uses, with the changes listed under fidelity.divergences.
+  license: Apache-2.0
+  author_endorsement: not-contacted
+status:
+  scope: >-
+    Exactly the formal-conjectures statement Arxiv.«2606.03696».bondy_conjecture.variants.large_explicit at commit 9097e2f. The solution uses no axioms
+    beyond propext, Classical.choice and Quot.sound; the only sorry is the deliberate one in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    framework: Claude Code
+    tool_setup: >-
+      Claude Code agents, directed by the owner, wrote the proof, the Lean v4.36.0 port and this metadata;
+      the statement and its definitions are copied from formal-conjectures. The owner chose the problems.
+      The original proof was checked by the Left to Solve CI (Lean v4.33.1, Mathlib 0df444a); the port
+      was built locally with lake build and checked with lake comparator (Lean v4.36.0) on macOS with
+      its bwrap sandbox disabled, since bwrap is Linux-only.
+    cost:
+      wall_time: 'agent time over one to several days (Nov 2026), plus the Lean v4.36 port'
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: >-
+      Goal-level instructions only: the owner chose the problem source (Left to Solve), set the working rules (original proofs only, no unlicensed reuse, exact CI check before every submission, independent AI reviews before any public release) and asked the agents to prove the targets; the owner gave no mathematical hints for this proof. Agents brainstormed proof routes with other models (Claude Fable; Gemini 4 Neon) before formalizing.
+  spend_usd: subscription-based
+  notes: >-
+    The proof was first merged on Left to Solve (PR #7971 <https://github.com/lefttosolve2/open-math-agents/pull/7971>, merge commit b038493),
+    whose CI compiles each submission against formal-conjectures 9097e2f and rejects any axiom beyond
+    propext, Classical.choice and Quot.sound. The agents then ported it to Lean v4.36.0 and the module
+    system for this entry; the port changes no mathematics. The owner directed the work at the level of goals and policy and did not write Lean. Correctness rests on machine checking: the Left to Solve CI and, for this entry, Comparator. Statement faithfulness rests on the formal-conjectures statement, copied into Challenge.lean and compared with the source line by line, and on separate AI reviews (Astra and Gemini 4 Neon) of the Challenge.
+fidelity:
+  divergences: >-
+    Challenge.lean imports Mathlib instead of FormalConjecturesUtil, omits the theorem's @[category …, AMS …] attribute, and keeps only the definitions the statement uses (the file's other declarations are omitted). SimpleGraph.cycleLengths, SimpleGraph.circumference and SimpleGraph.IsKConnected are copied from FormalConjecturesForMathlib (Combinatorics/SimpleGraph/Circumference.lean, Connectivity.lean); circumference is written with the binders that the source constant has ({α} (G) [DecidableRel G.Adj]; the unused section instances [Fintype α] [DecidableEq α] are not part of it, checked with #check). The copied definitions and the statement are otherwise verbatim. Lean/Mathlib differ from formal-conjectures (v4.36.0 / fc4f59e instead of v4.33.1 / 0df444a).
+review:
+  status: self-assessed
+  reviewers:
+  - Astra (OpenAI model, read-only review of Challenge faithfulness)
+  - Gemini 4 Neon (Google model, read-only review of Challenge faithfulness)
+  notes: >-
+    lake comparator accepted Solution against Challenge locally (Lean kernel, NanoDa and con-ron, without
+    the bwrap sandbox). The Challenge was compared line by line with the formal-conjectures source. Two
+    model reviews checked the Challenge against formal-conjectures; their findings were addressed. No
+    independent human mathematical review.
+alignment:
+  namespace: "Arxiv.«2606.03696»"
+  statements:
+  - source: "Ma–Ning–Zhao 2026, Theorem 1.1 (as stated in formal-conjectures)"
+    lean: "Arxiv.«2606.03696».bondy_conjecture.variants.large_explicit"
+    module: Challenge
+    status: proved
+    note: >-
+      Same declaration name and statement as formal-conjectures at 9097e2f.
+acknowledgements: >-
+  Mathlib; formal-conjectures (Google DeepMind, Apache-2.0) for the statement and definitions; Left to
+  Solve (lefttosolve2/open-math-agents) for the CI that first checked the proof.
