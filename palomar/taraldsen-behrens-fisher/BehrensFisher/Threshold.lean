@@ -15,6 +15,10 @@ For a finite measure `ν`, a measurable `g`, and a level `a`, put
 `q = sInf {t | 0 ≤ t ∧ a ≤ ν {g ≤ t}}`.  If the set is nonempty, `q` belongs to it
 (right-continuity of the distribution function).  If `ν` is a probability measure and `a < 1`,
 the set is nonempty.
+
+Credit: the mathematics formalized here is Gunnar Taraldsen's, *Validity of the Behrens–Fisher solution*,
+arXiv:2611.06987 (2026); see also his companion note *The Behrens–Fisher problem is solved*,
+doi:10.13140/RG.2.2.29622.25927. This Lean formalization is Ming-Chih Kao's.
 -/
 
 @[expose] public section

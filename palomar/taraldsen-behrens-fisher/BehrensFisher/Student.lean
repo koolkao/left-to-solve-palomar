@@ -15,6 +15,11 @@ For an i.i.d. sample `Y_1, …, Y_n` from `N(μ, v)`, `n ≥ 2`, the sample mean
 `Ȳ = (∑ Y_j) / n` and the sample variance `s² = ∑ (Y_j - Ȳ)² / (n - 1)` are independent,
 `Ȳ ~ N(μ, v / n)` and `(n - 1) s² / v ~ χ²_{n-1}` (Student 1908, Fisher 1925, Cochran 1934).
 
+Credit: this theorem is classical (Student, Fisher; the proof below uses Helmert's orthogonal transformation).
+It is not part of Taraldsen's contribution; it is included because the Behrens–Fisher statements formalized
+from G. Taraldsen, *Validity of the Behrens–Fisher solution*, arXiv:2611.06987, start from the raw samples.
+This Lean proof is Ming-Chih Kao's.
+
 ## Main definitions
 
 * `ProbabilityTheory.chiSquared ν`: the chi-squared law with `ν` degrees of freedom,

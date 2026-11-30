@@ -9,6 +9,10 @@ public import BehrensFisher
 /-!
 # Solution
 
+Credit: the mathematics formalized here is Gunnar Taraldsen's, *Validity of the Behrens–Fisher solution*,
+arXiv:2611.06987 (2026); see also his companion note *The Behrens–Fisher problem is solved*,
+doi:10.13140/RG.2.2.29622.25927. This Lean formalization is Ming-Chih Kao's.
+
 The declarations of `Challenge.lean` are proved in the `BehrensFisher` library under the same names and with
 the same definitions: `ProbabilityTheory.chiSquared`, `sampleMean`, `sampleVariance` in
 `BehrensFisher/Student.lean`; `BehrensFisher.PosHom`, `geomMean`, `Concentration`, `studentT`, `studentTVec`,

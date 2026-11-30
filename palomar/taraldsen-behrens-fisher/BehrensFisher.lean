@@ -8,3 +8,13 @@ module
 
 public import BehrensFisher.Defs
 public import BehrensFisher.Main
+
+/-!
+# Validity of the Behrens–Fisher solution: the library
+
+Credit: the mathematics formalized here is Gunnar Taraldsen's, *Validity of the Behrens–Fisher solution*,
+arXiv:2611.06987 (2026); see also his companion note *The Behrens–Fisher problem is solved*,
+doi:10.13140/RG.2.2.29622.25927. This Lean formalization is Ming-Chih Kao's.
+Student's theorem (`BehrensFisher/Student.lean`) is classical (Student, Fisher; proof by Helmert's
+transformation) and is not Taraldsen's.
+-/

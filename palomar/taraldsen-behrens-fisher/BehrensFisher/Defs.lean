@@ -15,6 +15,10 @@ We work with real-valued location errors (Taraldsen's `E = ℝ`).  Taraldsen's n
 replaced by any measurable, nonnegative, positively homogeneous `N : ℝ → ℝ`; this covers the
 two-sided case `N = |·|` and the one-sided case `N x = max x 0`, as Taraldsen remarks after
 Theorem 1.
+
+Credit: the mathematics formalized here is Gunnar Taraldsen's, *Validity of the Behrens–Fisher solution*,
+arXiv:2611.06987 (2026); see also his companion note *The Behrens–Fisher problem is solved*,
+doi:10.13140/RG.2.2.29622.25927. This Lean formalization is Ming-Chih Kao's.
 -/
 
 @[expose] public section

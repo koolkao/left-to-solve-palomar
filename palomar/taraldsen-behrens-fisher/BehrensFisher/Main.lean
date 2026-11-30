@@ -25,6 +25,15 @@ public import BehrensFisher.Model
   across groups, `x̄_i ⊥ s_i`, `x̄_i ~ N(μ_i, σ_i²/n_i)`, `(n_i-1) s_i²/σ_i² ~ χ²_{n_i-1}`,
   `s_i ≥ 0`.  For normal samples these facts are Student's theorem
   (`BehrensFisher/Student.lean`), which turns the sample statements into these.
+
+Coverage is stated as `ENNReal.ofReal (1 - ε) ≤ P {ω | …}`, an "(outer) probability" below. This is a
+limitation of the formalization, not of Taraldsen's proof: his paper proves measurability of `d*` (Lemma 1),
+so coverage holds directly as claimed; the Lean statement gives a lower bound for Mathlib's outer measure
+because that measurability step is not yet formalized.
+
+Credit: the mathematics formalized here is Gunnar Taraldsen's, *Validity of the Behrens–Fisher solution*,
+arXiv:2611.06987 (2026); see also his companion note *The Behrens–Fisher problem is solved*,
+doi:10.13140/RG.2.2.29622.25927. This Lean formalization is Ming-Chih Kao's.
 -/
 
 @[expose] public section

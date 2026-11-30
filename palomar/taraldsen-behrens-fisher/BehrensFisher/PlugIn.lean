@@ -14,7 +14,12 @@ public import BehrensFisher.Threshold
 Proof as in Taraldsen: Step 2 (reduce to the smallest threshold `d*`, which is attained and
 positively homogeneous) followed by Step 1 for `d*`: the conditioning step (7), via the product
 law of `(X, S)` and Tonelli, and the limit step (8).  Measurability of `d*` is never needed:
-the final event contains the measurable event `⋂ₙ {N(∑X) ≤ S̃ (δ* + 1/(n+1))}`.
+the final event contains the measurable event `⋂ₙ {N(∑X) ≤ S̃ (δ* + 1/(n+1))}`.  (Taraldsen's paper
+proves that measurability, in Lemma 1; it is not formalized here.)
+
+Credit: the mathematics formalized here is Gunnar Taraldsen's, *Validity of the Behrens–Fisher solution*,
+arXiv:2611.06987 (2026); see also his companion note *The Behrens–Fisher problem is solved*,
+doi:10.13140/RG.2.2.29622.25927. This Lean formalization is Ming-Chih Kao's.
 -/
 
 @[expose] public section

@@ -43,7 +43,8 @@ proved in the library as well; it is not stated here.
 * `BehrensFisher.fiducialHalfWidth_spec`: the quantile properties of Taraldsen's Lemma 1, specialised to the
   Student product law and `|·|`: `d*` is nonnegative, attained (the infimum is a minimum), minimal and positively
   homogeneous; so for `0 < ε < 1` `fiducialHalfWidth` is the genuine `(1 − ε)`-quantile. Lemma 1's other
-  conclusion, measurability of `s ↦ d*(s)`, is not formalized (see the outer-measure caveat). For `ε ≥ 1`,
+  conclusion, measurability of `s ↦ d*(s)`, is proved in the paper but not formalized here (see the
+  outer-measure caveat). For `ε ≥ 1`,
   `ENNReal.ofReal (1 - ε) = 0`, both widths are `0` and every coverage statement is trivial.
 
 ## Translation and caveats
@@ -61,7 +62,21 @@ proved in the library as well; it is not stated here.
   function of `S` is not proved, so the coverage event is not known to be measurable, and `P` of it is
   Mathlib's outer measure. If the event is measurable (as it is classically), this is the usual
   probability. The formalization never needs measurability of `d*`.
+  This is a limitation of the formalization, not of Taraldsen's proof: his paper proves measurability of `d*`
+  (Lemma 1), so coverage holds directly as claimed; the Lean statement gives a lower bound for Mathlib's outer
+  measure because that measurability step is not yet formalized.
 * Location errors are real (Taraldsen allows a Banach space `E`).
+
+## References
+
+* G. Taraldsen, *Validity of the Behrens–Fisher solution*, arXiv:2611.06987 (v2, 6 Nov 2026): the theorem and
+  the proof formalized here.
+* G. Taraldsen, *The Behrens–Fisher problem is solved*, preprint (2026), doi:10.13140/RG.2.2.29622.25927: his
+  companion note.
+* G. K. Robinson, *Properties of Student's t and of the Behrens–Fisher solution to the two means problem*,
+  Ann. Statist. 4(5) (1976), 963–971, doi:10.1214/aos/1176343594.
+* E. L. Lehmann and J. P. Romano, *Testing Statistical Hypotheses*, 4th ed., Springer (2022), p. 517,
+  doi:10.1007/978-3-030-70578-7.
 -/
 
 @[expose] public section
