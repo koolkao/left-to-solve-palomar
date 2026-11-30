@@ -8,6 +8,7 @@ module
 
 public import BehrensFisher.Defs
 public import BehrensFisher.Main
+public import BehrensFisher.Measurability
 
 /-!
 # Validity of the Behrens–Fisher solution: the library

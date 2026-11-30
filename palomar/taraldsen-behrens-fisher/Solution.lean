@@ -17,5 +17,7 @@ The declarations of `Challenge.lean` are proved in the `BehrensFisher` library u
 the same definitions: `ProbabilityTheory.chiSquared`, `sampleMean`, `sampleVariance` in
 `BehrensFisher/Student.lean`; `BehrensFisher.PosHom`, `geomMean`, `Concentration`, `studentT`, `studentTVec`,
 `fiducialHalfWidth`, `fiducialUpperWidth` in `BehrensFisher/Defs.lean`; `fiducialHalfWidth_spec` in
-`BehrensFisher/Model.lean`; the other six theorems in `BehrensFisher/Main.lean`. This module only imports them.
+`BehrensFisher/Model.lean`; `measurable_fiducialHalfWidth`, `measurable_fiducialUpperWidth` and
+`plugin_inequality_measurable` in `BehrensFisher/Measurability.lean` (Lemma 1's measurability, following
+Taraldsen's proof); the other eight theorems in `BehrensFisher/Main.lean`. This module only imports them.
 -/

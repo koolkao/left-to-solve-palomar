@@ -3,12 +3,17 @@
   "solution_module": "Solution",
   "theorem_names": [
     "BehrensFisher.behrensFisher_conservative_samples",
+    "BehrensFisher.behrensFisher_interval_samples",
     "BehrensFisher.behrensFisher_conservative_oneSided_samples",
+    "BehrensFisher.behrensFisher_lowerBound_samples",
     "BehrensFisher.behrensFisher_conservative",
     "BehrensFisher.behrensFisher_conservative_oneSided",
     "BehrensFisher.plugin_inequality",
+    "BehrensFisher.plugin_inequality_measurable",
     "BehrensFisher.gaussian_concentration",
-    "BehrensFisher.fiducialHalfWidth_spec"
+    "BehrensFisher.fiducialHalfWidth_spec",
+    "BehrensFisher.measurable_fiducialHalfWidth",
+    "BehrensFisher.measurable_fiducialUpperWidth"
   ],
   "definition_names": [],
   "permitted_axioms": [

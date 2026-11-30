@@ -11,7 +11,7 @@ friedan-entropy-inequality, feige-lean, gillibert-equal-halves-counterexample,
 kimberling-copula-inequality, mo451543-jensen-slack, mo478827-binomial-monotone,
 mo184460-hellinger-tv, mo503314-two-primes, gillibert-fair-traversal-abelian,
 tao-circular-arc-lean, mo479805-binomial-cdf-ratio, mo476278-concave-cv, mo478393-counterexample,
-mo381998-hadwiger-saturation, mo293913-coincidence-entropy). The merged Left to Solve files themselves are archived in the companion
+mo381998-hadwiger-saturation, mo293913-coincidence-entropy, behrens-fisher-lean). The merged Left to Solve files themselves are archived in the companion
 repository left-to-solve-proofs. Ming-Chih Kao licenses his contributions under the Apache License,
 Version 2.0.
 
@@ -36,9 +36,11 @@ palomar/taraldsen-behrens-fisher
 --------------------------------
 The theorem formalized there and its proof are due to Gunnar Taraldsen (Validity of the Behrens–Fisher solution,
 arXiv:2611.06987, 2026; companion note The Behrens–Fisher problem is solved, doi:10.13140/RG.2.2.29622.25927);
-the Lean formalization, including the proof of Student's theorem (classical), is Ming-Chih Kao's. Coverage is
-stated there for Mathlib's outer measure; that is a limitation of the formalization, not of Taraldsen's proof,
-which proves measurability of d* (Lemma 1).
+the Lean formalization, including the proof of Student's theorem (classical), is Ming-Chih Kao's, first
+published in github.com/koolkao/behrens-fisher-lean (doi:10.5281/zenodo.24681562). Coverage is stated there
+directly (the coverage event is measurable and has probability at least 1 - ε); the measurability of d* is
+formalized following Taraldsen's Lemma 1. An earlier revision stated coverage for Mathlib's outer measure;
+that was a limitation of the formalization, never of Taraldsen's proof.
 
 Hadamard sequence data
 ----------------------

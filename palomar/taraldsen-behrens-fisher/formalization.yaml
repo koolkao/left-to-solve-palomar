@@ -14,12 +14,16 @@ project:
     as an unproved conjecture by Lehmann and Romano (2022, p. 517). The theorem and its proof are Taraldsen's;
     this entry contributes only the formalization, which follows his argument: Theorem 1 (the plug-in
     inequality, under his concentration condition), Proposition 1 (independent normal errors satisfy it) and
-    the quantile properties of Lemma 1 (the threshold d* is attained, minimal and positively homogeneous; its
-    measurability, proved in the paper, is not formalized). Student's theorem (the sample
+    Lemma 1 (the threshold d* is attained, minimal, positively homogeneous and measurable; the measurability
+    proof follows his argument by Tonelli and sections). Coverage is stated directly, as in his paper: each
+    coverage theorem proves that the coverage event is measurable and that its probability is at least 1 - ε.
+    Student's theorem (the sample
     mean and sample variance of a normal sample are independent, with normal and chi-squared laws), which links
     the raw samples to Taraldsen's model, is classical and is also proved here, so the main statements start
-    from the raw samples. Compared statements: the two-sided and one-sided results from raw samples and from the
-    sufficient statistics, Theorem 1, Proposition 1 and Lemma 1 for d*.
+    from the raw samples. Compared statements: the two-sided and one-sided results from raw samples (each also
+    in interval form) and from the sufficient statistics, Theorem 1 (for an arbitrary threshold, and as the paper
+    states it for a measurable one), Proposition 1, and Lemma 1 for d* (quantile properties; measurability of d*
+    and of the one-sided width d+).
   authors:
   - Ming-Chih Kao
   license: Apache-2.0
@@ -49,9 +53,17 @@ sources:
     inequality. It differs from the paper in these ways: location errors are real (the paper allows a separable
     Banach space; it notes that E = R may be taken throughout); the "norm" is any measurable, nonnegative,
     positively homogeneous N, which covers both |x| and max(x, 0), as the paper remarks; Theorem 1 assumes S > 0
-    only almost surely, does not assume d measurable and allows any ε; coefficients a_i = 0 are allowed (those
-    groups are dropped inside the proof); Student's theorem is proved rather than assumed; Lemma 1 is formalized
-    for the Student product law and |x| only, and without its measurability conclusion (which the paper proves).
+    only almost surely and allows any ε, and is given twice: plugin_inequality for an arbitrary threshold d (not
+    assumed measurable, so an outer-measure bound, more general than the paper) and plugin_inequality_measurable
+    for a measurable d, as the paper states it (d measurable on all of R^k; a measurable d on (0, ∞)^k extends
+    by 0); coefficients a_i = 0 are allowed (those
+    groups are dropped inside the proof); Student's theorem is proved rather than assumed; Lemma 1's quantile
+    properties are compared for the Student product law and |x| only, and its measurability conclusion, proved
+    as in the paper (joint measurability of (s, t) -> F_s(t) by Tonelli, then sections: for ε > 0 and t >= 0,
+    {s : d*(s) <= t} = {s : F_s(t) >= 1 - ε} by attainment of the infimum), is compared for d* and d+ (the
+    library proves it for any measurable N, any finite law of T and any level; where the admissible set is
+    empty, which cannot happen in the paper's range, the width is sInf ∅ = 0 and the proof treats that branch
+    separately).
     The paper states no
     separate one-sided result: the one-sided statements apply Theorem 1 to N x = max x 0, which its remark after
     Theorem 1 (non-symmetric positively homogeneous N) allows. The paper is an
@@ -93,21 +105,39 @@ sources:
     States the conservativeness of the Behrens–Fisher intervals as a conjecture "supported by substantial
     numerical evidence in Robinson (1976) but so far unproved". Not used in the proof.
   author_endorsement: n/a
+related_formalizations:
+- id: https://github.com/koolkao/behrens-fisher-lean/tree/1cc65889907703b391fe052ab126e3da07f2360c
+  relationship: adapts
+  note: >-
+    The original public Lean development (same author, Lean v4.36.0, Mathlib fc4f59e, not in the module system),
+    first published there on 30 Nov 2026 (v1.0.0, doi:10.5281/zenodo.24681563; Zenodo concept
+    doi:10.5281/zenodo.24681562). This entry ports its v1.1.0 (the commit above, doi:10.5281/zenodo.24693173):
+    the eight files of BehrensFisher/ with a module header, public imports, a public section and credit lines
+    added to the docstrings; the declarations and proofs are unchanged. Challenge.lean restates twelve of its
+    theorems. That repository also holds the numerical checks and a technical report, which are not part of
+    this entry.
 status:
   scope: >-
     Formalized: Taraldsen's Theorem 1 (real location errors, any measurable, nonnegative, positively homogeneous
-    N), Proposition 1, the quantile properties of Lemma 1 for d* (nonnegative, attained, minimal, positively
-    homogeneous; for the Student product law and |x|), and the Behrens–Fisher application, two-sided (d*) and one-sided (d+, the
-    (1 - ε)-quantile of sum S_i T_i truncated at 0), both from raw samples and from the sufficient statistics,
-    for any finite index type of groups (any number k of groups), any coefficients and every ε > 0 (trivial for
-    ε >= 1, where ENNReal.ofReal (1 - ε) = 0 and both widths are 0). The one-sided statement is the one-sided
+    N; for an arbitrary threshold d and, as in the paper, for a measurable d), Proposition 1, Lemma 1 for d*
+    (nonnegative, attained, minimal, positively homogeneous, for the Student product law and |x|; and
+    measurable, also for d+), and the Behrens–Fisher application, two-sided (d*) and one-sided (d+, the
+    (1 - ε)-quantile of sum S_i T_i truncated at 0), both from raw samples (also written as interval events)
+    and from the sufficient statistics, for any finite index type of groups (any number k of groups), any
+    coefficients and every ε > 0 (the probability bound is trivial for ε >= 1, where ENNReal.ofReal (1 - ε) = 0
+    and both widths are 0). The one-sided statement is the one-sided
     fiducial bound for 0 < ε <= 1/2 (then the quantile is nonnegative, 0 at ε = 1/2, and the truncation has no
-    effect); for ε > 1/2 it is still true but is not a statement about the fiducial bound. Coverage is stated as ENNReal.ofReal (1 - ε) <= P {ω | ...}: measurability of d* in S is not
-    proved, so this is a lower bound for Mathlib's outer measure of the coverage event (the usual probability
-    whenever the event is measurable). This is a limitation of the formalization, not of Taraldsen's proof: his
-    paper proves measurability of d* (Lemma 1), so coverage holds directly as claimed; the Lean statement gives a
-    lower bound for Mathlib's outer measure because that measurability step is not yet formalized. Not formalized: Banach-space-valued location errors, Lemma 1 for a general
-    random vector T and its measurability of d*, and the paper's further remarks (e.g. on other error laws and
+    effect); for 1/2 < ε < 1 and S ≠ 0 the signed quantile is negative and d+ = 0, so the statement is still
+    true but is not a statement about the fiducial bound. Coverage is stated
+    directly: each coverage theorem concludes MeasurableSet E ∧ ENNReal.ofReal (1 - ε) <= P E for the coverage
+    event E, so P E is the probability of a measurable event, as in Taraldsen's paper. Measurability of E comes
+    from the measurability of d* in S, formalized following his Lemma 1. (An earlier revision of this entry,
+    never registered, stated coverage only as a lower bound for Mathlib's outer measure; that was a limitation
+    of the formalization at the time, never of Taraldsen's proof.) Only plugin_inequality, whose threshold d is
+    an arbitrary function, remains an outer-measure bound. Not formalized: Banach-space-valued location errors,
+    the quantile properties of Lemma 1 for a general
+    random vector T as a compared statement (the library's threshold lemmas cover any PosHom N and law), and
+    the paper's further remarks (e.g. on other error laws and
     strict conservativeness). The solution uses no axioms beyond propext, Classical.choice and Quot.sound
     (axioms: [] lists no further axioms); sorry_count refers to the solution, and the only sorries are the
     deliberate ones in Challenge.lean.
@@ -119,6 +149,7 @@ automation:
   - method: agent
     models:
     - Claude Opus 5.5
+    - Claude Fable 5.2
     framework: Claude Code
     tool_setup: >-
       Claude Code agents, directed by the owner, checked Taraldsen's proof, wrote the Lean proof from his paper
@@ -127,7 +158,7 @@ automation:
       with lake comparator (Lean kernel, NanoDa, con-ron) on macOS with its bwrap sandbox disabled, since bwrap is
       Linux-only.
     cost:
-      wall_time: 'about one day of agent time (29 Nov 2026), plus about 2 h for this Palomar entry'
+      wall_time: 'about one day of agent time (29 Nov 2026), about 2 h for this Palomar entry, and a few hours (30 Nov 2026) for the measurability of d* and this revision'
       spend_usd: subscription-based
       hardware: local machine
     prompting_notes: >-
@@ -152,14 +183,25 @@ fidelity:
     sInf of the admissible t >= 0 with ENNReal.ofReal (1 - ε) <= studentTVec ν {T | |sum s_i T_i| <= t};
     fiducialHalfWidth_spec shows it is attained, minimal and positively homogeneous, so for 0 < ε < 1 it is the
     (1 - ε)-quantile (for ε >= 1 every t >= 0 is admissible and the width is 0).
-    Coverage is ENNReal.ofReal (1 - ε) <= P {ω | ...} with P a probability measure; the event is not proved
-    measurable, so P is the outer measure there (a limitation of the formalization, not of Taraldsen's proof:
-    his Lemma 1 proves measurability of d*, so in the paper coverage holds directly as claimed). Theorem 1 is for real X_i, S_i (any finite index type), X ⊥ S
+    Coverage is MeasurableSet E ∧ ENNReal.ofReal (1 - ε) <= P E with P a probability measure and E = {ω | ...}
+    the coverage event: E is proved measurable, so P E is its probability, as in the paper (ofReal truncates
+    1 - ε at 0, which only matters for ε >= 1). The interval forms write E as θ ∈ Set.Icc (c - d*) (c + d*) and
+    θ ∈ Set.Ici (c - d+), with c = sum a_i xbar_i. measurable_fiducialHalfWidth and measurable_fiducialUpperWidth
+    state measurability on all of R^k (the paper: on (0, ∞)^k), for ν_i >= 1 and every real ε; for ε <= 0,
+    outside the paper's range, the admissible set can be empty (always for ε < 0; for ε = 0 when s ≠ 0) and the
+    widths are then sInf ∅ = 0, which the proof handles separately and which no coverage theorem uses (they
+    assume ε > 0). For 0 < ε < 1, fiducialUpperWidth is the (1 - ε)-quantile of the positive part
+    max(sum s_i T_i, 0); it equals the signed quantile for 0 < ε <= 1/2, and is 0 for 1/2 < ε < 1 and s ≠ 0,
+    where the signed quantile is negative. Theorem 1 is for real X_i, S_i (any finite index type), X ⊥ S
     as vectors (IndepFun), S > 0 almost surely; the concentration condition (Concentration) is Taraldsen's
     display (4) for all c in (0, ∞)^k and t >= 0, with a probability vector w and the weighted geometric mean
     prod c_i^(w_i). plugin_inequality does not assume d measurable and allows any real ε (for ε < 0 its hypothesis
-    h1 cannot hold; for ε >= 1 it is trivial); for measurable d, as in the paper, its event is measurable and the
-    bound is an ordinary probability. The sufficient-statistic theorems assume xbar i and s i measurable and
+    h1 cannot hold; for ε >= 1 it is trivial); there P of the conclusion's event, where d is evaluated at the
+    random S, is Mathlib's outer measure (the events of h1 are measurable, d s being a constant).
+    plugin_inequality_measurable assumes Measurable d and concludes that the event of display (2) is measurable
+    with probability at least 1 - ε; its hypothesis h1 (display (1)) is stated the same way as in
+    plugin_inequality, and it likewise takes any real ε (h1 cannot hold for ε < 0; the probability bound is
+    trivial for ε >= 1, while the measurability conclusion holds for every ε). The sufficient-statistic theorems assume xbar i and s i measurable and
     s i ω >= 0 for every ω (the raw sample standard deviation satisfies both).
 review:
   status: self-assessed
@@ -173,14 +215,26 @@ review:
     Taraldsen's proof and found it correct with minor expository gaps, and high-accuracy numerical quadrature
     found no coverage below nominal on a grid of 5,472 parameter points. Claude Fable reviewed the Lean
     statements for faithfulness twice (before the proofs and after the raw-sample statements were added): faithful
-    with minor issues (the outer-measure form of coverage and the extra measurability assumption on Y, both
-    stated here). Astra 6.2 and Gemini 4 Neon (30 Nov 2026, UTC) reviewed this Challenge, its metadata and
+    with minor issues (the outer-measure form of coverage, since replaced by the direct form, and the extra
+    measurability assumption on Y, stated here). Astra 6.2 and Gemini 4 Neon (30 Nov 2026, UTC) reviewed this Challenge, its metadata and
     README against the paper: no loophole or vacuity in the Lean statements (both checked junk values, sInf,
     ν = 0, Fin 0, ε >= 1 and the hypotheses), and FIX NEEDED for wording only: the one-sided range (0 < ε <= 1/2,
     not ε < 1/2), Lemma 1 formalized without its measurability conclusion, the quantile reading only for ε < 1,
     the one-sided statements as an application of the paper's remark rather than a stated result, δ* in the
     source note, a non-existent numerical illustration, and the measurability assumptions of the
-    sufficient-statistic forms; all applied. No independent human mathematical review. The owner approved submitting this entry
+    sufficient-statistic forms; all applied. Those reviews were of the earlier revision, whose coverage
+    statements were outer-measure bounds. For the present revision (measurability of d* formalized, coverage
+    stated directly), Astra 6.2 and Gemini 4 Neon compared the new Lean statements (the source repository's
+    Defs, Measurability and Main files) with the paper in fresh contexts (30 Nov 2026): both FAITHFUL, noting as
+    non-issues that plugin_inequality_measurable takes d measurable on all of R^k and that the general
+    plugin_inequality remains an outer-measure statement. Astra 6.2 and Gemini 4 Neon then reviewed this revised Challenge, its metadata and README against the paper
+    (30 Nov 2026): no loophole or vacuity in the twelve statements; in every coverage theorem the two conjuncts
+    are about the same event, and the interval forms are the same events; FIX NEEDED for wording only: the
+    section identity {d* <= t} = {F_s(t) >= 1 - ε} holds for ε > 0 and t >= 0, and the measurability theorems for
+    ε <= 0 rest on the sInf ∅ = 0 branch; the one-sided width is the quantile of the positive part and the
+    lower-bound form needs the same 0 < ε <= 1/2 note; only the conclusion of plugin_inequality is an
+    outer-measure bound; all applied. Neither reviewer saw Student.lean or Model.lean in this round; for those
+    declarations the evidence is Comparator. No independent human mathematical review. The owner approved submitting this entry
     (30 Nov 2026, UTC) but did not separately review this metadata; that approval was not a mathematical review.
 alignment:
   namespace: BehrensFisher
@@ -189,12 +243,25 @@ alignment:
     lean: BehrensFisher.behrensFisher_conservative_samples
     module: Challenge
     status: proved
-    note: Raw normal samples; any finite index type, any coefficients, every ε > 0.
+    note: >-
+      Raw normal samples; any finite index type, any coefficients, every ε > 0. Concludes that the coverage
+      event is measurable and has probability at least 1 - ε.
+  - source: The same theorem with the coverage event written as theta in [sum a_i xbar_i - d*(S), sum a_i xbar_i + d*(S)]
+    lean: BehrensFisher.behrensFisher_interval_samples
+    module: Challenge
+    status: proved
   - source: One-sided fiducial bound (0 < ε <= 1/2), via Taraldsen's Theorem 1 and his remark that N need not be symmetric; from the samples
     lean: BehrensFisher.behrensFisher_conservative_oneSided_samples
     module: Challenge
     status: proved
-    note: Stated for every ε > 0 with the width truncated at 0; the fiducial bound for 0 < ε <= 1/2.
+    note: >-
+      Stated for every ε > 0 with the width truncated at 0; the fiducial bound for 0 < ε <= 1/2. Event
+      measurable, probability at least 1 - ε.
+  - source: The same one-sided statement with the event written as theta in [sum a_i xbar_i - d+(S), ∞)
+    lean: BehrensFisher.behrensFisher_lowerBound_samples
+    module: Challenge
+    status: proved
+    note: As above, d+ is truncated at 0; the fiducial lower bound for 0 < ε <= 1/2.
   - source: Taraldsen, the Behrens–Fisher interval is valid (two-sided), in his model of sufficient statistics
     lean: BehrensFisher.behrensFisher_conservative
     module: Challenge
@@ -208,7 +275,12 @@ alignment:
     lean: BehrensFisher.plugin_inequality
     module: Challenge
     status: proved
-    note: Real location errors; S > 0 almost surely; d need not be measurable; any ε.
+    note: Real location errors; S > 0 almost surely; d need not be measurable (outer-measure bound); any ε.
+  - source: Taraldsen, Theorem 1 (the plug-in inequality), for a measurable threshold d as stated in the paper
+    lean: BehrensFisher.plugin_inequality_measurable
+    module: Challenge
+    status: proved
+    note: The event in display (2) is measurable and has probability at least 1 - ε.
   - source: Taraldsen, Proposition 1
     lean: BehrensFisher.gaussian_concentration
     module: Challenge
@@ -219,8 +291,18 @@ alignment:
     module: Challenge
     status: proved
     note: >-
-      Specialised to T ~ studentTVec ν and |x|; nonnegative, attained, minimal and positively homogeneous. Lemma
-      1's measurability of d*, proved in the paper, is not formalized.
+      Specialised to T ~ studentTVec ν and |x|; nonnegative, attained, minimal and positively homogeneous.
+  - source: Taraldsen, Lemma 1 (measurability of d*), for the fiducial half-width d*
+    lean: BehrensFisher.measurable_fiducialHalfWidth
+    module: Challenge
+    status: proved
+    note: >-
+      Measurable on all of R^k, for ν_i >= 1 and every real ε; proved as in the paper (Tonelli, sections,
+      attainment of the infimum) for ε > 0, with the empty-admissible-set branch (ε <= 0) treated separately.
+  - source: Taraldsen, Lemma 1 (measurability), applied to the one-sided width d+, the threshold of N x = max x 0 (for t >= 0, max x 0 <= t iff x <= t)
+    lean: BehrensFisher.measurable_fiducialUpperWidth
+    module: Challenge
+    status: proved
 acknowledgements: >-
   Gunnar Taraldsen, whose theorem and proof (Validity of the Behrens–Fisher solution, arXiv:2611.06987; companion
   note The Behrens–Fisher problem is solved, doi:10.13140/RG.2.2.29622.25927) are formalized here; G. K. Robinson and E. L. Lehmann and J. P. Romano

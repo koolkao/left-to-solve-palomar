@@ -13,8 +13,8 @@ public import BehrensFisher.Gaussian
 
 Lemma 1 for the fiducial widths (attainment, positive homogeneity), the Student pivots, the
 independence of the location errors and the scales, and the reduction of the Behrens–Fisher
-statements to Theorem 1 and Proposition 1.  Lemma 1's measurability of `d*`, proved in the paper, is
-not formalized.
+statements to Theorem 1 and Proposition 1.  Lemma 1's measurability of `d*` is formalized in
+`BehrensFisher/Measurability.lean`, following Taraldsen's proof.
 
 Credit: the mathematics formalized here is Gunnar Taraldsen's, *Validity of the Behrens–Fisher solution*,
 arXiv:2611.06987 (2026); see also his companion note *The Behrens–Fisher problem is solved*,
